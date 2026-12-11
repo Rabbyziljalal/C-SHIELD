@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Research | C-SHIELD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header">
+        <img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon">
+        <div class="logo-text">C-SHIELD</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link active">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo">
+        <img src="../assets/images/logo.svg" alt="C-SHIELD Logo">
+        <div class="logo-text">C-SHIELD</div>
+      </div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="datasets.html" class="nav-link">Datasets</a>
+        <a href="results.html" class="nav-link">Results</a>
+        <a href="references.html" class="nav-link">References</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">About Research</span>
+        </nav>
+        <h1 class="section-title">About the Research</h1>
+        <p class="section-subtitle">Following Section 1 of the final research paper</p>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">1. Introduction</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>This undergraduate thesis presents an empirical evaluation of machine learning-assisted detection of buffer overflow vulnerabilities in C/C++ programs. The study evaluates lightweight structural and API-count features against bounds-aware syntactic features (BoundsFeat) and a fine-tuned CodeBERT reference model across three datasets: Juliet Test Suite (CWE-806), Big-Vul, and Draper VDISC.</p>
+            <p><strong>This is an empirical evaluation study. It does not claim invention of a new machine learning algorithm.</strong></p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">2. Buffer Overflow Background</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>Buffer overflow vulnerabilities occur when a program writes data beyond the allocated boundary of a buffer. In C and C++, manual memory management and the absence of automatic bounds checking on many standard library functions make these vulnerabilities particularly prevalent.</p>
+            <p>Common affected functions include <code>gets</code>, <code>strcpy</code>, <code>strcat</code>, <code>sprintf</code>, and unbounded <code>scanf</code> with <code>%s</code>.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">3. Memory Safety in C/C++</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>C and C++ provide direct memory access through pointers but do not perform automatic bounds checking on array or buffer access. This flexibility enables efficient systems programming but introduces risks of buffer overflows, use-after-free, and other memory safety violations.</p>
+            <p>CWE-119 (Improper Restriction of Operations within the Bounds of a Memory Buffer) and CWE-120 (Buffer Copy without Checking Size of Input) are among the most critical software weaknesses.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">4. CWE-119 and CWE-120</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p><strong>CWE-119:</strong> Improper Restriction of Operations within the Bounds of a Memory Buffer — the software performs operations on a memory buffer but can read or write to memory locations outside the intended boundary.</p>
+            <p><strong>CWE-120:</strong> Buffer Copy without Checking Size of Input — the program copies an input buffer to an output buffer without verifying that the size of the input buffer is less than the size of the output buffer.</p>
+            <p>Both are included as the positive class in the Big-Vul and Draper VDISC datasets.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">5. Research Motivation</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>Random-split evaluation may hide dataset shortcuts, label ambiguity, and dataset shift. Models that perform well on a random split of a single dataset may fail when evaluated on data from a different distribution. This research investigates whether lightweight code features generalize across datasets and whether bounds-aware features reduce cross-dataset transfer loss.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">6. Problem Statement</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>Can lightweight structural and API-count features detect buffer overflow vulnerabilities effectively? Do these features generalize across datasets with different label sources and distributions? How do they compare with deep learning approaches like CodeBERT?</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">7. Research Aim</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>To conduct an empirical evaluation of machine learning-assisted buffer overflow detection using lightweight code features and bounds-aware features, with group-aware cross-dataset evaluation, and to compare results with a fine-tuned CodeBERT reference model.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">8. Research Objectives</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <ul>
+              <li>Evaluate in-domain performance of lightweight features on Big-Vul and Draper VDISC.</li>
+              <li>Assess cross-dataset transfer in both directions between Big-Vul and Draper VDISC.</li>
+              <li>Investigate reasons behind asymmetric transfer behaviour.</li>
+              <li>Analyze misclassified functions and function-level label ambiguity.</li>
+              <li>Evaluate whether bounds-aware features (BoundsFeat/B13) reduce cross-dataset transfer loss.</li>
+              <li>Compare CodeBERT with lightweight feature-based representations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">9. Contributions and Positioning</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <ul>
+              <li>Empirical evaluation of lightweight structural features across three datasets.</li>
+              <li>Group-aware cross-dataset evaluation revealing asymmetric transfer behaviour.</li>
+              <li>BoundsFeat: 16 bounds-aware syntactic features (13 retained as B13).</li>
+              <li>Comparison between lightweight features and fine-tuned CodeBERT.</li>
+              <li>Unified re-evaluation protocol ensuring consistent experimental conditions.</li>
+              <li>Error analysis identifying function-level label ambiguity.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">10. What Is New, and What Is Not</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p><strong>What is new:</strong> The group-aware cross-dataset evaluation framework, BoundsFeat bounds-aware feature set, and unified re-evaluation protocol applied consistently across datasets and models.</p>
+            <p><strong>What is not new:</strong> The four classical ML algorithms (Logistic Regression, Random Forest, Extra Trees, XGBoost) and CodeBERT are established methods. This research does not invent a new machine learning algorithm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top">▲</button>
+
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+</body>
+</html>

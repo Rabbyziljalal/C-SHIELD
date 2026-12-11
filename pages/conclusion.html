@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusion & Future Work | C-SHIELD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link active">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="conclusion.html" class="nav-link active">Conclusion</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Conclusion & Future Work</span>
+        </nav>
+        <h1 class="section-title">Conclusion & Future Work</h1>
+        <p class="section-subtitle">Following Section 7 of the research paper</p>
+        <div class="alert alert-info">
+          <strong>Conclusion:</strong> Lightweight structural features provide a baseline for buffer overflow detection but show limited cross-dataset generalization. BoundsFeat bounds-aware features help in some transfer scenarios. CodeBERT performs strongly in-domain but suffers significant degradation on cross-dataset transfer. Group-aware evaluation is essential for valid results.
+        </div>
+        <h2>Future Work</h2>
+        <ol>
+          <li>Repeat unified experiments with the original 25-feature extractor.</li>
+          <li>Add confidence intervals for every transfer configuration.</li>
+          <li>Complete CodeBERT evaluation with multiple seeds.</li>
+          <li>Evaluate Draper → Big-Vul CodeBERT transfer.</li>
+          <li>Investigate project-level overlap and the Big-Vul CodeBERT advantage.</li>
+          <li>Add data-flow information that resolves buffer capacities.</li>
+          <li>Evaluate more accurately labelled and deduplicated benchmarks such as PrimeVul.</li>
+          <li>Include additional projects.</li>
+          <li>Add context beyond a single function.</li>
+          <li>Combine ML with static analysis in a screening tool.</li>
+        </ol>
+        <div class="alert alert-warning">
+          <strong>Note:</strong> These future directions have not yet been completed. They represent planned extensions to this research.
+        </div>
+      </div>
+    </section>
+  </main>
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

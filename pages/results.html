@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experimental Results | C-SHIELD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link active">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="results.html" class="nav-link active">Results</a>
+        <a href="transfer-evaluation.html" class="nav-link">Cross-Dataset</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Experimental Results</span>
+        </nav>
+        <h1 class="section-title">Experimental Results</h1>
+        <p class="section-subtitle">Following Section 4 of the research paper</p>
+        <canvas id="indomainF1Chart" class="chart-container"></canvas>
+        <canvas id="crossDatasetChart" class="chart-container"></canvas>
+        <canvas id="boundsfeatAblationChart" class="chart-container"></canvas>
+        <canvas id="codebertChart" class="chart-container"></canvas>
+        <div class="alert alert-info">
+          <strong>Protocol Integrity:</strong> Original experiments (Sections 4.2–4.7) and unified re-evaluation (Section 4.8) remain separate. Results from different splits, extractors, feature sets, or threshold protocols are not combined.
+        </div>
+      </div>
+    </section>
+  </main>
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CShieldNav.init();
+      CShieldCharts.renderIndomainF1('indomainF1Chart');
+      CShieldCharts.renderCrossDataset('crossDatasetChart');
+      CShieldCharts.renderBoundsfeatAblation('boundsfeatAblationChart');
+      CShieldCharts.renderCodebertComparison('codebertChart');
+    });
+  </script>
+</body>
+</html>

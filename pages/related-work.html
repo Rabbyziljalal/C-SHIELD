@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background & Related Work | C-SHIELD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link active">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="related-work.html" class="nav-link active">Related Work</a>
+        <a href="results.html" class="nav-link">Results</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Background & Related Work</span>
+        </nav>
+        <h1 class="section-title">Background & Related Work</h1>
+        <p class="section-subtitle">Following Section 2 of the research paper</p>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">2.1 Program-analysis approaches to buffer overflows</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <h3>Static Analysis</h3>
+            <p>Analyzes source code without executing it to detect potential vulnerabilities.</p>
+            <h3>Dynamic Analysis</h3>
+            <p>Analyzes programs during execution, monitoring runtime behavior.</p>
+            <h3>Symbolic Execution</h3>
+            <p>Executes programs with symbolic inputs to explore multiple execution paths.</p>
+            <h3>Lexical and Pattern-Based Analysis</h3>
+            <p>Uses pattern matching to identify known vulnerable code patterns.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">2.2 Learning-based vulnerability detection and its datasets</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <h3>Machine Learning-Based Detection</h3>
+            <p>Applies classical ML algorithms to features extracted from source code.</p>
+            <h3>Deep Learning for Source Code</h3>
+            <p>Uses neural networks including CodeBERT to learn code representations.</p>
+            <h3>Vulnerability Dataset Quality</h3>
+            <p>Discusses label noise, class imbalance, dataset shift, and benchmark shortcuts.</p>
+            <h3>Benchmark Shortcuts</h3>
+            <p>Synthetic benchmarks may contain construction artefacts that inflate performance.</p>
+            <h3>Random-Split Limitations</h3>
+            <p>Random splits can leak information between splits, hiding generalization issues.</p>
+            <h3>Cross-Dataset Evaluation</h3>
+            <p>Evaluating models trained on one dataset and tested on another.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">2.3 Evaluation pitfalls</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>Common evaluation pitfalls include: data leakage through group overlap, label ambiguity from noisy annotations, dataset shift between training and deployment, and over-reliance on accuracy metrics that mask poor performance on imbalanced vulnerability classes.</p>
+            <p>This research uses group-aware evaluation, F1-score, Average Precision, and bootstrap confidence intervals to address these pitfalls.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <strong>Reference Sources:</strong> All references used in this section are drawn from the bibliography in the final research paper (pages 36–37). No citations are invented.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

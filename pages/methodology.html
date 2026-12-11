@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology | C-SHIELD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link active">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="methodology.html" class="nav-link active">Methodology</a>
+        <a href="results.html" class="nav-link">Results</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Methodology</span>
+        </nav>
+        <h1 class="section-title">Methodology</h1>
+        <p class="section-subtitle">Following Section 3 of the research paper</p>
+        <img src="../assets/images/methodology.svg" alt="Methodology pipeline" style="width:100%;max-width:600px;margin:0 auto var(--space-lg);display:block;">
+        <div class="methodology-timeline">
+          <div class="methodology-step">
+            <span class="methodology-step-number">1</span>
+            <div class="methodology-step-title">Dataset Collection</div>
+            <div class="methodology-step-desc">Juliet, Big-Vul, and Draper VDISC datasets collected and prepared.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">2</span>
+            <div class="methodology-step-title">Data Preparation</div>
+            <div class="methodology-step-desc">Functions extracted, labels assigned, and data cleaned for analysis.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">3</span>
+            <div class="methodology-step-title">Leakage Control and Group-Aware Partitioning</div>
+            <div class="methodology-step-desc">Group-aware splitting prevents data leakage through CVE clusters and testcase groups.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">4</span>
+            <div class="methodology-step-title">Feature Extraction</div>
+            <div class="methodology-step-desc">25 lightweight structural features and 16 BoundsFeat bounds-aware features extracted.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">5</span>
+            <div class="methodology-step-title">Model Training</div>
+            <div class="methodology-step-desc">Logistic Regression, Random Forest, Extra Trees, XGBoost, and CodeBERT trained.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">6</span>
+            <div class="methodology-step-title">Threshold Selection</div>
+            <div class="methodology-step-desc">Thresholds selected using validation data to optimize F1-score.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">7</span>
+            <div class="methodology-step-title">In-Domain Evaluation</div>
+            <div class="methodology-step-desc">Models evaluated on the same dataset they were trained on.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">8</span>
+            <div class="methodology-step-title">Cross-Dataset Evaluation</div>
+            <div class="methodology-step-desc">Models trained on one dataset tested on another to assess generalization.</div>
+          </div>
+          <div class="methodology-step">
+            <span class="methodology-step-number">9</span>
+            <div class="methodology-step-title">Error and Statistical Analysis</div>
+            <div class="methodology-step-desc">Misclassified functions analyzed, bootstrap confidence intervals computed.</div>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <strong>Threshold Protocols:</strong> Source-threshold thresholds are selected using source validation data. Target-calibrated thresholds require labelled target validation data and are not equivalent to a fully unsupervised deployment scenario.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+</body>
+</html>

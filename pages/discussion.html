@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discussion & Limitations | C-SHIELD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link active">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo"><img src="../assets/images/logo.svg" alt="C-SHIELD Logo"><div class="logo-text">C-SHIELD</div></div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="discussion.html" class="nav-link active">Discussion</a>
+        <a href="conclusion.html" class="nav-link">Conclusion</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Discussion & Limitations</span>
+        </nav>
+        <h1 class="section-title">Discussion & Limitations</h1>
+        <p class="section-subtitle">Following Sections 5 and 6 of the research paper</p>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">5.1 Answers to the Research Questions</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <p>RQ1: Juliet benchmark can be solved by learning construction artefacts rather than real vulnerability semantics.</p>
+            <p>RQ2: Lightweight features show limited in-domain performance (F1 0.24–0.29 on Big-Vul, 0.32–0.46 on Draper).</p>
+            <p>RQ3: Cross-dataset transfer works in both directions but with significant F1 loss.</p>
+            <p>RQ4: Transfer is asymmetric due to dataset shift, different label sources, and scale differences.</p>
+            <p>RQ5: Misclassified functions show patterns related to function-level label ambiguity.</p>
+            <p>RQ6: BoundsFeat features reduce transfer loss in some configurations but not when concatenated with size-related features.</p>
+            <p>RQ7: CodeBERT outperforms lightweight features in-domain but struggles with cross-dataset transfer.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.parentElement.querySelector('.accordion-content').classList.toggle('open')">
+            <span class="accordion-title">6. Threats to Validity</span><span>▼</span>
+          </div>
+          <div class="accordion-content">
+            <ul>
+              <li><strong>Big-Vul and Draper</strong> have different label sources (CVE-based vs static-analysis-based).</li>
+              <li><strong>Function-level labels</strong> can be ambiguous.</li>
+              <li>The 25-feature extractor and unified re-implementation differ.</li>
+              <li>Results from different protocols must not be mixed.</li>
+              <li>CodeBERT transfer was only evaluated Big-Vul → Draper.</li>
+              <li>No PrimeVul evaluation was performed.</li>
+              <li>BoundsFeat is syntactic, not full semantic analysis.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <strong>Key Takeaway:</strong> This research is an empirical evaluation study. It does not claim invention of a new machine learning algorithm. All limitations are openly discussed per the research paper.
+        </div>
+      </div>
+    </section>
+  </main>
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

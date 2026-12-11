@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Questions | C-SHIELD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-header">
+        <img src="../assets/images/logo.svg" alt="C-SHIELD Logo" class="sidebar-icon">
+        <div class="logo-text">C-SHIELD</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Research</div>
+          <a href="../index.html" class="sidebar-link">Home</a>
+          <a href="about.html" class="sidebar-link">About Research</a>
+          <a href="research-questions.html" class="sidebar-link active">Research Questions</a>
+          <a href="related-work.html" class="sidebar-link">Background & Related Work</a>
+          <a href="datasets.html" class="sidebar-link">Datasets</a>
+          <a href="methodology.html" class="sidebar-link">Methodology</a>
+          <a href="features.html" class="sidebar-link">Feature Engineering</a>
+          <a href="models.html" class="sidebar-link">ML Models</a>
+          <a href="results.html" class="sidebar-link">Experimental Results</a>
+          <a href="transfer-evaluation.html" class="sidebar-link">Cross-Dataset Evaluation</a>
+          <a href="codebert.html" class="sidebar-link">CodeBERT Evaluation</a>
+          <a href="code-analysis.html" class="sidebar-link">Interactive Code Analysis</a>
+          <a href="discussion.html" class="sidebar-link">Discussion & Limitations</a>
+          <a href="conclusion.html" class="sidebar-link">Conclusion & Future Work</a>
+          <a href="references.html" class="sidebar-link">References & Downloads</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">C-SHIELD Research Platform</div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo">
+        <img src="../assets/images/logo.svg" alt="C-SHIELD Logo">
+        <div class="logo-text">C-SHIELD</div>
+      </div>
+      <nav class="nav-desktop" id="nav-desktop">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="research-questions.html" class="nav-link active">Questions</a>
+        <a href="results.html" class="nav-link">Results</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <nav style="margin-bottom: var(--space-lg); font-size: var(--text-sm); color: var(--text-muted);">
+          <a href="../index.html" style="color: var(--accent-primary);">Home</a> / <span style="color: var(--text-secondary);">Research Questions</span>
+        </nav>
+        <h1 class="section-title">Research Questions</h1>
+        <p class="section-subtitle">Exact wording from Section 1.1 of the research paper</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>RQ1</h3>
+            <p><strong>Does the Juliet benchmark measure real vulnerability detection, or can it be solved by learning construction artefacts?</strong></p>
+            <p><em>Topic:</em> Juliet benchmark validity and benchmark shortcuts</p>
+            <p><em>Results:</em> Section 4.1 — Juliet: what does the benchmark measure?</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ2</h3>
+            <p><strong>How well do lightweight structural and API-count features detect buffer overflows in-domain on Big-Vul and Draper VDISC?</strong></p>
+            <p><em>Topic:</em> In-domain performance of lightweight features on Big-Vul and Draper VDISC</p>
+            <p><em>Results:</em> Sections 4.2 and 4.3 — Big-Vul and Draper in-domain performance</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ3</h3>
+            <p><strong>Can models trained on one dataset transfer to another, in both directions?</strong></p>
+            <p><em>Topic:</em> Cross-dataset transfer in both directions</p>
+            <p><em>Results:</em> Section 4.4 — Cross-dataset transfer</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ4</h3>
+            <p><strong>Why is cross-dataset transfer asymmetric between Big-Vul and Draper VDISC?</strong></p>
+            <p><em>Topic:</em> Reasons behind asymmetric transfer</p>
+            <p><em>Results:</em> Section 4.5 — Why is transfer asymmetric?</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ5</h3>
+            <p><strong>What patterns appear in misclassified functions, and how does function-level label ambiguity affect results?</strong></p>
+            <p><em>Topic:</em> Misclassified functions and function-level label ambiguity</p>
+            <p><em>Results:</em> Section 4.6 — Error analysis and label ambiguity</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ6</h3>
+            <p><strong>Do bounds-aware features reduce cross-dataset transfer loss?</strong></p>
+            <p><em>Topic:</em> Bounds-aware features and transfer performance</p>
+            <p><em>Results:</em> Section 4.7 — BoundsFeat: do bounds-aware features reduce the transfer loss?</p>
+          </div>
+          <div class="feature-card">
+            <h3>RQ7</h3>
+            <p><strong>How does CodeBERT compare with lightweight feature-based representations?</strong></p>
+            <p><em>Topic:</em> Comparison between CodeBERT and lightweight representations</p>
+            <p><em>Results:</em> Section 4.8 — Unified re-evaluation on one split</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top">▲</button>
+  <script src="../assets/js/utilities.js"></script>
+  <script src="../assets/js/research-data.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+</body>
+</html>
