@@ -1,6 +1,6 @@
 ﻿/* ==========================================================================
    C-SHIELD Research Data
-   Verified data from Research_Paper_Buffer_Overflow_Detection_v5.pdf
+   Verified data from Buffer_Overflow_Detection_Final_Paper_Corrected.pdf
    ========================================================================== */
 
 const CShieldData = {
@@ -9,7 +9,7 @@ const CShieldData = {
     subtitle: 'Cybersecurity Research Platform for Buffer Overflow Detection',
     thesisTitle: 'Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C Programs',
     paperTitle: 'How Far Do Lightweight Code Features Go? Group-Aware Cross-Dataset Evaluation and Bounds-Aware Features for Buffer Overflow Detection in C/C++',
-    pdfPath: './research/Research_Paper_Buffer_Overflow_Detection_v5.pdf',
+    pdfPath: './research/Buffer_Overflow_Detection_Final_Paper_Corrected.pdf',
     repoUrl: 'https://github.com/YOUR_USERNAME/C-SHIELD'
   },
 
@@ -36,7 +36,7 @@ const CShieldData = {
       positiveClass: 'CWE-119 OR CWE-120',
       labelSource: 'Code changes and CVE information',
       description: 'Labels are associated with code changes and CVE information. Group-aware evaluation is used to prevent data leakage through CVE clusters.',
-      limitation: 'Label uncertainty exists due to reliance on CVE associations and code-change labeling.'
+      limitation: 'Labels derive from CVE associations and code-change labeling and were not manually verified; mixed-label groups do not by themselves establish label noise.'
     },
     draper: {
       name: 'Draper VDISC',
@@ -381,6 +381,7 @@ const CShieldData = {
     'CodeBERT transfer was only evaluated Big-Vul → Draper (not Draper → Big-Vul).',
     'No PrimeVul evaluation was performed.',
     'CodeBERT was trained once per dataset (no multiple-seed stability).',
-    'BoundsFeat is syntactic, not full semantic analysis or data-flow analysis.'
+    'BoundsFeat is syntactic, not full semantic analysis or data-flow analysis.',
+    'Uncertainty differs by transfer stage: earlier LR/S1 transfers are single-run; BoundsFeat transfers use five-seed means; unified transfers use three-seed means with intervals for selected configurations.'
   ]
 };

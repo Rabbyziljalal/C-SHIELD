@@ -74,13 +74,14 @@
           </div>
           <div class="accordion-content">
             <ul>
-              <li><strong>Big-Vul and Draper</strong> have different label sources (CVE-based vs static-analysis-based).</li>
+              <li><strong>Big-Vul and Draper</strong> have different label sources (CVE-based vs static-analysis-based); labels were not manually verified, and mixed-label groups do not by themselves establish label noise.</li>
               <li><strong>Function-level labels</strong> can be ambiguous.</li>
               <li>The 25-feature extractor and unified re-implementation differ.</li>
               <li>Results from different protocols must not be mixed.</li>
               <li>CodeBERT transfer was only evaluated Big-Vul → Draper.</li>
               <li>No PrimeVul evaluation was performed.</li>
               <li>BoundsFeat is syntactic, not full semantic analysis.</li>
+              <li>Uncertainty differs by transfer stage: earlier LR/S1 transfers are single-run; BoundsFeat transfers use five-seed means; unified transfers use three-seed means with intervals for selected configurations.</li>
             </ul>
           </div>
         </div>

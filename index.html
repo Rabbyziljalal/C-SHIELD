@@ -1,1338 +1,449 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="C-SHIELD research dashboard for machine-learning-assisted buffer overflow detection in C/C++.">
-<title>C-SHIELD | Secure Code Research</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C-SHIELD: Buffer Overflow Detection Research</title>
+<meta name="claude:search" content="Research dashboard for an undergraduate thesis on machine-learning detection of buffer overflows in C and C++. Sections cover research questions, datasets, results, cross-dataset transfer, CodeBERT, a Juliet shortcut demo and a code scanner with a model upload lab. Dark navy sidebar with a green and red buffer diagram.">
 <style>
-:root {
-  --bg:#07111f;
-  --surface:#0d1b2b;
-  --surface2:#11243a;
-  --line:#20364e;
-  --text:#eaf2fb;
-  --muted:#91a5bc;
-  --cyan:#55d6e8;
-  --blue:#6599ff;
-  --green:#49d6a1;
-  --amber:#f4bd62;
-  --red:#ff7885;
-  --shadow:0 18px 50px #0005;
-}
-
-* { box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 70% -10%,#153858 0,transparent 36%),
-    var(--bg);
-  color:var(--text);
-  font:15px/1.6 Inter,system-ui,Segoe UI,Arial,sans-serif;
-}
-
-button,input,textarea { font:inherit; }
-button { cursor:pointer; }
-
-.shell {
-  display:grid;
-  grid-template-columns:250px 1fr;
-  min-height:100vh;
-}
-
-.side {
-  position:sticky;
-  top:0;
-  height:100vh;
-  padding:25px 17px;
-  background:#091625ef;
-  border-right:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  z-index:5;
-}
-
-.brand {
-  display:flex;
-  gap:12px;
-  align-items:center;
-  padding:2px 9px 30px;
-}
-
-.brandmark {
-  width:39px;
-  height:39px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#1c637b,#173451);
-  color:#a8f4ff;
-  font-size:21px;
-  font-weight:900;
-}
-
-.brand strong {
-  font-size:17px;
-  letter-spacing:1.4px;
-}
-
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:1.4px;
-}
-
-.navlabel {
-  font-size:10px;
-  color:#68819a;
-  letter-spacing:1.8px;
-  font-weight:800;
-  padding:12px 11px 8px;
-}
-
-.nav a {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#9fb2c7;
-  text-decoration:none;
-  padding:11px 12px;
-  border-radius:9px;
-  margin:2px 0;
-  font-size:13px;
-  transition:.2s;
-}
-
-.nav a:hover,.nav a.active {
-  background:#15324a;
-  color:#eafaff;
-}
-
-.nav a.active {
-  box-shadow:inset 3px 0 var(--cyan);
-}
-
-.nav .ico {
-  width:18px;
-  text-align:center;
-  color:var(--cyan);
-}
-
-.sidebottom {
-  margin-top:auto;
-  padding:14px 11px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#0d1c2b;
-}
-
-.sidebottom b { font-size:12px; }
-
-.sidebottom p {
-  font-size:11px;
-  color:var(--muted);
-  margin:5px 0 0;
-}
-
-.main { min-width:0; }
-
-.topbar {
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 34px;
-  border-bottom:1px solid #1a3045;
-  background:#091625aa;
-  position:sticky;
-  top:0;
-  z-index:4;
-  backdrop-filter:blur(16px);
-}
-
-.crumb {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.crumb b {
-  color:var(--text);
-  font-weight:600;
-}
-
-.topright {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.status {
-  font-size:11px;
-  color:#82e6c2;
-  border:1px solid #27634f;
-  background:#102d2b;
-  padding:5px 9px;
-  border-radius:30px;
-}
-
-.avatar {
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#1c405d;
-  color:#a8eefa;
-  font-size:11px;
-  font-weight:800;
-}
-
-.content { max-width:1440px; margin:auto; padding:34px; }
-
-.eyebrow { color:var(--cyan); font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-
-.hero { padding:30px 0 25px; display:flex; justify-content:space-between; gap:30px; align-items:flex-end; }
-
-.hero h1 {
-  font-size:clamp(27px,3.3vw,43px);
-  line-height:1.13;
-  letter-spacing:-1.4px;
-  margin:12px 0;
-  max-width:790px;
-}
-
-.hero p { max-width:760px; color:var(--muted); margin:0; font-size:14px; }
-
-.hero-actions { display:flex; gap:9px; flex-wrap:wrap; }
-
-.btn { border:1px solid var(--line); border-radius:9px; padding:10px 14px; background:#10243a; color:var(--text); font-size:12px; font-weight:700; transition:.2s; }
-
-.btn:hover { border-color:var(--cyan); transform:translateY(-1px); }
-
-.btn.primary { background:linear-gradient(120deg,#167b91,#2767a3); border:0; color:white; }
-
-.grid { display:grid; gap:15px; }
-
-.metrics { grid-template-columns:repeat(4,minmax(0,1fr)); margin:20px 0 22px; }
-
-.panel { background:linear-gradient(145deg,#102237,#0c1a2a); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); }
-
-.metric { padding:18px 19px; position:relative; overflow:hidden; }
-
-.metric .label { font-size:11px; color:var(--muted); }
-
-.metric .value { font-size:29px; font-weight:800; letter-spacing:-1px; margin:6px 0 1px; }
-
-.metric .hint { font-size:10px; color:#7f9ab3; }
-
-.metric .accent { color:var(--cyan); }
-
-.two { grid-template-columns:1.25fr .75fr; }
-
-.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
-
-.sectionhead { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:31px 0 14px; }
-
-.sectionhead h2 { font-size:18px; margin:0; }
-
-.sectionhead p { font-size:11px; color:var(--muted); margin:3px 0 0; }
-
-.panelpad { padding:20px; }
-
-.chartlegend { display:flex; gap:15px; flex-wrap:wrap; color:var(--muted); font-size:10px; }
-
-.dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background:var(--cyan); }
-
-.bars { display:flex; align-items:flex-end; gap:25px; height:190px; padding:20px 12px 0; border-bottom:1px solid var(--line); margin-top:15px; }
-
-.baritem { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:7px; min-width:0; }
-
-.bar { width:min(48px,70%); min-height:4px; border-radius:7px 7px 2px 2px; background:linear-gradient(180px, #62ddec, #2876a9); transition:height .5s; }
-
-.bar.alt { background:linear-gradient(180px, #89a9ff, #4c5f9e); }
-
-.barval { font-size:10px; color:#c5d7e9; }
-
-.barname { font-size:10px; color:var(--muted); text-align:center; }
-
-.insight { background:#102d3b; border:1px solid #1d5361; border-radius:11px; padding:14px; margin-top:15px; }
-
-.insight b { font-size:12px; color:#a5f3fc; }
-
-.insight p { font-size:11px; color:#9db4c8; margin:5px 0 0; }
-
-.pill { font-size:9px; padding:4px 7px; border-radius:20px; background:#17394c; color:#91e9f3; border:1px solid #245368; }
-
-.dataset-card { padding:18px; }
-
-.dataset-card .top { display:flex; justify-content:space-between; align-items:center; }
-
-.dataset-card h3 { font-size:15px; margin:13px 0 5px; }
-
-.dataset-card p { font-size:11px; color:var(--muted); margin:0; }
-
-.dataset-card .meta { border-top:1px solid var(--line); padding-top:11px; margin-top:13px; color:#8099b1; font-size:10px; }
-
-.method-list { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-
-.method { padding:16px; }
-
-.method .num { color:var(--cyan); font-size:11px; font-weight:800; }
-
-.method h3 { font-size:13px; margin:8px 0 5px; }
-
-.method p { font-size:10px; color:var(--muted); margin:0; }
-
-.tablewrap { overflow:auto; }
-
-table { width:100%; border-collapse:collapse; min-width:550px; }
-
-th,td { text-align:left; padding:12px 13px; border-bottom:1px solid var(--line); font-size:11px; }
-
-th { color:#8ca6bf; background:#0b1928; }
-
-td { color:#c5d5e4; }
-
-.taggood { color:#7be0ba; }
-
-.toolgrid { display:grid; grid-template-columns:1fr .75fr; gap:15px; }
-
-.editor { background:#07111d; border:1px solid #28415a; border-radius:11px; overflow:hidden; }
-
-.editorbar { display:flex; justify-content:space-between; padding:10px 13px; background:#0e2032; border-bottom:1px solid #243a50; color:#9bb0c5; font-size:10px; }
-
-.editor textarea { display:block; width:100%; min-height:260px; padding:17px; background:transparent; border:0; outline:0; resize:vertical; color:#b6ecf2; font:12px/1.7 monospace; }
-
-.toolside { padding:18px; }
-
-.toolside h3 { font-size:14px; margin:0 0 7px; }
-
-.toolside p { font-size:11px; color:var(--muted); margin:0 0 13px; }
-
-.check { display:flex; gap:9px; padding:10px 0; border-bottom:1px solid var(--line); font-size:11px; color:#b5c6d7; }
-
-.check span { color:var(--green); }
-
-.findings { margin-top:15px; }
-
-.finding { padding:12px; border:1px solid var(--line); border-radius:9px; margin:8px 0; background:#0b1a29; }
-
-.finding strong { font-size:11px; }
-
-.finding p { font-size:10px; color:var(--muted); margin:4px 0 0; }
-
-.severity { float:right; font-size:9px; border-radius:20px; padding:3px 7px; }
-
-.high { color:#ff9ba4; background:#421e2b; }
-
-.medium { color:#ffd38c; background:#3d301c; }
-
-.low { color:#91d9ff; background:#173449; }
-
-.notice { padding:12px 14px; border:1px solid #69532d; background:#2b2519; color:#e7c88e; border-radius:9px; font-size:10px; margin-top:14px; }
-
-.hidden { display:none!important; }
-
-.search { background:#0c1d2d; border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--text); font-size:11px; width:190px; }
-
-.footer { border-top:1px solid var(--line); padding:22px 0; margin-top:45px; color:#728aa2; font-size:10px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-
-.mobilemenu { display:none; }
-
-.toast { position:fixed; right:24px; bottom:24px; background:#123d42; border:1px solid #2a7770; color:#c6fff0; padding:12px 16px; border-radius:10px; font-size:12px; z-index:20; opacity:0; transition:.25s; pointer-events:none; }
-
-.toast.show { opacity:1; }
-
-@media(max-width:1000px) {
-  .shell { grid-template-columns:205px 1fr; }
-  .metrics { grid-template-columns:repeat(2,1fr); }
-  .method-list { grid-template-columns:repeat(2,1fr); }
-  .two { grid-template-columns:1fr; }
-  .hero { align-items:flex-start; flex-direction:column; }
-  .toolgrid { grid-template-columns:1fr; }
-}
-
-@media(max-width:680px) {
-  .shell { display:block; }
-  .side {
-    position:fixed;
-    left:-260px;
-    width:245px;
-    transition:.25s;
-    box-shadow:var(--shadow);
-  }
-  .side.open { left:0; }
-  .mobilemenu { display:inline-flex; }
-  .topbar { padding:0 15px; }
-  .content { padding:20px 15px; }
-  .metrics { gap:9px; }
-  .metric { padding:13px; }
-  .metric .value { font-size:24px; }
-  .three { grid-template-columns:1fr; }
-  .method-list { grid-template-columns:1fr 1fr; }
-  .hero { padding-top:22px; }
-  .search { width:130px; }
-}
-
-@media(max-width:390px) {
-  .method-list { grid-template-columns:1fr; }
-  .metrics { grid-template-columns:1fr 1fr; }
-  .topright .status { display:none; }
-}
+:root{--ink:#0e1b2c;--ink2:#1b2d45;--paper:#f5f7fa;--card:#fff;--line:#d9e0e8;--text:#18232f;--mute:#5a6877;--safe:#0f8f84;--risk:#d2452f;--amber:#c98a12;--blue:#2f5fa8;--side:248px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1522;--card:#12223a;--line:#243752;--text:#e6edf5;--mute:#9db0c4;--safe:#2fc0b2;--risk:#f26a54;--amber:#e3a932;--blue:#6e9be0}}
+:root[data-theme="dark"]{--paper:#0b1522;--card:#12223a;--line:#243752;--text:#e6edf5;--mute:#9db0c4;--safe:#2fc0b2;--risk:#f26a54;--amber:#e3a932;--blue:#6e9be0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--paper)}
+body{display:flex;margin:0;background:var(--paper);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--blue)}
+code,pre,textarea{font-family:ui-monospace,Consolas,Menlo,monospace}
+#side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;flex:0 0 248px;width:248px;background:var(--ink);color:#dbe6f2;padding:24px 16px;overflow-y:auto}
+#side .brand{font:700 22px Georgia,serif;color:#fff;margin:0 8px 4px}
+#side .sub{font-size:13px;color:#8fa6bf;margin:0 8px 22px}
+#side a{display:block;color:#b9c9db;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px;border-left:3px solid transparent}
+#side a:hover{background:var(--ink2)}
+#side a.on{background:var(--ink2);color:#fff;border-left-color:var(--safe)}
+main{flex:1 1 auto;min-width:0;padding:0 40px 80px}
+section{max-width:880px;margin:0 auto;padding:56px 0 8px}
+section>h2{font-size:30px}
+.lead{font-size:18px;color:var(--mute);max-width:70ch}
+.hero{padding-top:7vh;min-height:78vh}
+.logo{width:96px;height:108px;display:block;margin-bottom:18px}
+.hero .tag{font-size:clamp(18px,2.4vw,24px);color:var(--text);margin:0 0 6px}
+.hero .thesis{font-size:15px;color:var(--mute);margin:0 0 22px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;color:var(--mute);background:var(--card)}
+.hero .buf{margin:6px 0 30px;max-width:680px;gap:3px}
+.hero .buf i{width:10px;height:18px;border-radius:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 20px;border-radius:7px;font-weight:650;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+.btn.p{background:var(--safe);border-color:var(--safe);color:#04201d}
+.hero h1{font-size:clamp(48px,9vw,92px);letter-spacing:.02em;margin:0 0 .12em;max-width:none}
+.buf{display:flex;flex-wrap:wrap;gap:3px;margin:26px 0 8px;max-width:760px}
+.buf i{width:22px;height:22px;border-radius:3px;background:var(--safe)}
+.buf i.o{background:var(--risk)}
+.cap{font-size:14px;color:var(--mute);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
+.card h3{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--card);font-weight:650}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.bar{display:grid;grid-template-columns:190px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.bar .t{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .t b{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.bar .t b.s{background:var(--safe)}.bar .t b.r{background:var(--risk)}.bar .t b.a{background:var(--amber)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.warn{border-left:4px solid var(--amber)}
+textarea{width:100%;min-height:200px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+button{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:10px 18px;font:600 15px system-ui;cursor:pointer;margin:10px 8px 0 0}
+button.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.f{padding:10px 12px;border-left:4px solid var(--amber);background:var(--card);border-radius:6px;margin:8px 0;font-size:14.5px}
+.f.h{border-color:var(--risk)}.f b{display:block}
+footer{max-width:880px;margin:60px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fl{display:block;margin:10px 0;font-size:14.5px}.fl input{display:block;margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--risk)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:.6em 0 0}
+.plan td:first-child{white-space:nowrap;font-weight:650}
+
+@media(max-width:860px){
+body{display:block}
+#side{position:sticky;top:env(safe-area-inset-top,0px);height:auto;width:auto;display:flex;gap:4px;overflow-x:auto;padding:10px;z-index:5}
+#side .brand,#side .sub{display:none}
+#side a{white-space:nowrap;border-left:0;padding:7px 11px;font-size:14px}
+main{padding:0 18px 60px}
+.bar{grid-template-columns:1fr 60px}.bar .t{grid-column:1/-1;order:3}
+.buf i{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
-<div class="shell">
+<nav id="side" aria-label="Sections">
+  <p class="brand" style="display:flex;align-items:center;gap:10px"><svg width="26" height="29" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 4 58 14v22c0 16-12 28-26 33C18 64 6 52 6 36V14Z" fill="none" stroke="#2fc0b2" stroke-width="5" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="5" rx="2" fill="#2fc0b2"/><rect x="22" y="40" width="30" height="5" rx="2" fill="#f26a54"/></svg>C-SHIELD</p><p class="sub">Buffer overflow detection research</p>
+  <a href="#home">Overview</a><a href="#rq">Research questions</a><a href="#data">Datasets</a>
+  <a href="#method">Method</a><a href="#results">Results</a><a href="#transfer">Transfer</a>
+  <a href="#codebert">CodeBERT</a><a href="#demo">Juliet demo</a><a href="#nb">Notebooks</a><a href="#analyzer">Code scanner</a><a href="#limits">Limitations</a><a href="#defense">Defense guide</a><a href="#paper">Paper</a>
+</nav>
+<main>
 
-<aside class="side" id="sidebar">
-  <div class="brand">
-    <div class="brandmark">?</div>
-    <div>
-      <strong>C-SHIELD</strong>
-      <small>SECURE CODE RESEARCH</small>
-    </div>
-  </div>
-
-  <div class="navlabel">WORKSPACE</div>
-
-  <nav class="nav">
-    <a href="#overview" class="active">
-      <span class="ico">?</span>Research overview
-    </a>
-    <a href="#datasets">
-      <span class="ico">?</span>Datasets
-    </a>
-    <a href="#methodology">
-      <span class="ico">?</span>Methodology
-    </a>
-    <a href="#results">
-      <span class="ico">?</span>Experimental results
-    </a>
-    <a href="#analysis">
-      <span class="ico">?</span>Code screening
-    </a>
-  </nav>
-
-  <div class="navlabel">PROJECT</div>
-
-  <nav class="nav">
-    <a href="#about">
-      <span class="ico">?</span>About the research
-    </a>
-  </nav>
-
-  <div class="sidebottom">
-    <b>Research build � v1.0</b>
-    <p>Experimental research dashboard<br>
-    Not a production security scanner</p>
-  </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-    <button class="btn mobilemenu" id="menuBtn">?</button>
-    <div class="crumb">
-      C-SHIELD / <b id="crumb">Research overview</b>
-    </div>
-  </div>
-
-  <div class="topright">
-    <span class="status">? Research dashboard</span>
-    <div class="avatar">CS</div>
-  </div>
-</header>
-
-<div class="content">
-
-<!-- OVERVIEW -->
-<section id="overview">
-
-  <div class="hero">
-    <div>
-      <div class="eyebrow">CYBERSECURITY RESEARCH � C / C++</div>
-
-      <h1>
-        Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C Programs
-      </h1>
-
-      <p>
-        An experimental study of lightweight code features,
-        bounds-aware features, and cross-dataset generalization.
-        Explore the datasets, methodology, reported findings,
-        and a preliminary source-code screening tool.
-      </p>
-    </div>
-
-    <div class="hero-actions">
-      <a class="btn primary" href="#analysis"
-         style="text-decoration:none">
-        Open code screening ?
-      </a>
-      <button class="btn" id="downloadSummary">
-        Download summary ?
-      </button>
-    </div>
-  </div>
-
-  <div class="grid metrics">
-
-    <div class="panel metric">
-      <div class="label">Research datasets</div>
-      <div class="value accent">03</div>
-      <div class="hint">Juliet � Big-Vul � Draper VDISC</div>
-    </div>
-
-    <div class="panel metric">
-      <div class="label">Lightweight features</div>
-      <div class="value">25</div>
-      <div class="hint">Structural and API-count features</div>
-    </div>
-
-    <div class="panel metric">
-      <div class="label">Bounds-aware subset</div>
-      <div class="value">13</div>
-      <div class="hint">Selected B13 features</div>
-    </div>
-
-    <div class="panel metric">
-      <div class="label">Evaluated model families</div>
-      <div class="value">05</div>
-      <div class="hint">Four classical models + CodeBERT</div>
-    </div>
-
-  </div>
-
-  <div class="sectionhead">
-    <div>
-      <h2>Research performance snapshot</h2>
-      <p>Selected in-domain CodeBERT results reported in Paper v5</p>
-    </div>
-    <span class="pill">PAPER RESULTS</span>
-  </div>
-
-  <div class="grid two">
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">CodeBERT � Test F1-score</b>
-
-      <div class="bars">
-        <div class="baritem">
-          <span class="barval">0.6266</span>
-          <div class="bar" style="height:62.66%"></div>
-          <span class="barname">Big-Vul</span>
-        </div>
-
-        <div class="baritem">
-          <span class="barval">0.5144</span>
-          <div class="bar alt" style="height:51.44%"></div>
-          <span class="barname">Draper</span>
-        </div>
-      </div>
-
-      <div class="insight">
-        <b>Interpretation</b>
-        <p>
-          In-domain performance differs across datasets.
-          Strong in-domain scores should not be treated as
-          evidence of reliable cross-dataset generalization.
-        </p>
-      </div>
-    </div>
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">Research focus</b>
-
-      <div style="margin-top:17px">
-        <div style="display:flex;justify-content:space-between;font-size:11px">
-          <span>Feature-based ML</span><b>25 + B13</b>
-        </div>
-        <div style="height:6px;background:#1b344b;border-radius:10px;margin:7px 0 16px">
-          <div style="width:78%;height:100%;background:var(--cyan);border-radius:10px"></div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;font-size:11px">
-          <span>Deep learning</span><b>CodeBERT</b>
-        </div>
-        <div style="height:6px;background:#1b344b;border-radius:10px;margin:7px 0 16px">
-          <div style="width:58%;height:100%;background:var(--blue);border-radius:10px"></div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;font-size:11px">
-          <span>Evaluation</span><b>Group-aware + transfer</b>
-        </div>
-        <div style="height:6px;background:#1b344b;border-radius:10px;margin:7px 0">
-          <div style="width:88%;height:100%;background:var(--green);border-radius:10px"></div>
-        </div>
-      </div>
-
-      <p style="font-size:10px;margin-top:18px">
-        Bars indicate research components, not measured accuracy.
-      </p>
-    </div>
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">What the paper indicates</b>
-      <p style="font-size:11px;margin-top:9px">
-        Lightweight features carry useful but limited signals.
-        Bounds-aware features improve some settings, especially
-        selected transfer directions, but the benefit is dataset-dependent.
-      </p>
-    </div>
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">Generalization caution</b>
-      <p style="font-size:11px;margin-top:9px">
-        CodeBERT performs well in-domain on Big-Vul but
-        degrades substantially in Big-Vul-to-Draper transfer.
-        In-domain scores alone are insufficient.
-      </p>
-    </div>
-
-  </div>
+<section id="home" class="hero">
+  <svg class="logo" viewBox="0 0 64 72" role="img" aria-label="C-SHIELD logo: a shield holding a data buffer, with one write overflowing it"><path d="M32 4 58 14v22c0 16-12 28-26 33C18 64 6 52 6 36V14Z" fill="var(--card)" stroke="var(--safe)" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="28" width="20" height="5" rx="2" fill="var(--safe)"/><rect x="20" y="38" width="30" height="5" rx="2" fill="var(--risk)"/><rect x="20" y="48" width="14" height="5" rx="2" fill="var(--safe)"/></svg>
+  <h1>C-SHIELD</h1>
+  <p class="tag">Buffer overflow detection with machine learning.</p>
+  <p class="thesis">Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C/C++ Programs. Undergraduate thesis.</p>
+  <ul class="chips"><li>CWE-119/120</li><li>C and C++</li><li>Juliet</li><li>Big-Vul</li><li>Draper VDISC</li><li>CodeBERT</li></ul>
+  <div class="buf" role="img" aria-label="Juliet testcase: 99 elements written into a 50-element buffer, 49 of them past the end"></div>
+  <div class="btns"><a class="btn p" href="#results">See the results</a><a class="btn" href="#analyzer">Try the scanner</a><a class="btn" href="#paper">Read the paper</a></div>
 </section>
 
-<!-- DATASETS -->
-<section id="datasets">
-
-  <div class="sectionhead">
-    <div>
-      <h2>Dataset portfolio</h2>
-      <p>Three datasets used in the paper's experimental study</p>
-    </div>
-
-    <input class="search" id="datasetSearch"
-           placeholder="Filter datasets">
-  </div>
-
-  <div class="grid three" id="datasetGrid">
-
-    <article class="panel dataset-card"
-             data-search="juliet cwe 806 controlled test suite">
-      <div class="top">
-        <span class="pill">CONTROLLED TESTS</span>
-        <span>01</span>
-      </div>
-      <h3>Juliet CWE-806</h3>
-      <p>
-        Structured test cases for examining buffer access
-        and bounds-related weaknesses under controlled conditions.
-      </p>
-      <div class="meta">Role � Feature and method validation</div>
-    </article>
-
-    <article class="panel dataset-card"
-             data-search="big-vul real world cve vulnerability">
-      <div class="top">
-        <span class="pill">REAL-WORLD CODE</span>
-        <span>02</span>
-      </div>
-      <h3>Big-Vul</h3>
-      <p>
-        Vulnerability-related code samples derived from real
-        software history, supporting realistic classification experiments.
-      </p>
-      <div class="meta">Role � In-domain and transfer evaluation</div>
-    </article>
-
-    <article class="panel dataset-card"
-             data-search="draper vdisc source code">
-      <div class="top">
-        <span class="pill">SOURCE CODE</span>
-        <span>03</span>
-      </div>
-      <h3>Draper VDISC</h3>
-      <p>
-        A large-scale source-code dataset used to test model
-        behaviour beyond a single data distribution.
-      </p>
-      <div class="meta">Role � In-domain and cross-dataset evaluation</div>
-    </article>
-
-  </div>
-
-  <p id="noDatasets" class="hidden">
-    No matching dataset found.
-  </p>
-
+<section id="rq"><h2>Research questions</h2>
+  <div class="card"><h3>RQ1 Juliet</h3><p>A single capacity feature separates Bad from Good perfectly on held-out variants. The benchmark checks the pipeline, not detection ability.</p></div>
+  <div class="card"><h3>RQ2 In-domain signal</h3><p>Logistic regression is at least as good as three tree ensembles on Big-Vul. Tree ensembles win clearly on Draper, which has about 47 times more data.</p></div>
+  <div class="card"><h3>RQ3 Transfer</h3><p>Transfer is asymmetric: 5.0% F1 loss from Draper to Big-Vul, 39.0% in the other direction.</p></div>
+  <div class="card"><h3>RQ4 Why asymmetric</h3><p>The datasets are distinguishable within each class (domain-classifier ROC-AUC 0.65 and 0.79), models rely on different features, and positives differ in CWE mix. These are supported explanations, not proven causes.</p></div>
+  <div class="card"><h3>RQ5 Errors</h3><p>False alarms are driven by function size. Mixed-label CVEs follow from how Big-Vul labels functions and do not by themselves show label noise. Labels were not manually verified.</p></div>
+  <div class="card"><h3>RQ6 BoundsFeat</h3><p>Bounds-aware write-pattern features have a lower in-domain ceiling but lose far less from Big-Vul to Draper (25% to 32% against 49% to 77%).</p></div>
+  <div class="card"><h3>RQ7 CodeBERT</h3><p>Far better in-domain on Big-Vul, moderately better on Draper (0.51 against 0.48), and it collapses under transfer.</p></div>
 </section>
 
-<!-- METHODOLOGY -->
-<section id="methodology">
-
-  <div class="sectionhead">
-    <div>
-      <h2>Experimental methodology</h2>
-      <p>From source code to evaluation</p>
-    </div>
-    <span class="pill">PIPELINE</span>
-  </div>
-
-  <div class="method-list">
-
-    <div class="panel method">
-      <div class="num">PHASE 01</div>
-      <h3>Dataset preparation</h3>
-      <p>
-        Prepare Juliet, Big-Vul and Draper data with
-        consistent labels and group-aware partitions.
-      </p>
-    </div>
-
-    <div class="panel method">
-      <div class="num">PHASE 02</div>
-      <h3>Feature engineering</h3>
-      <p>
-        Extract 25 structural/API-count features and
-        evaluate the selected 13-feature BoundsFeat subset.
-      </p>
-    </div>
-
-    <div class="panel method">
-      <div class="num">PHASE 03</div>
-      <h3>Model development</h3>
-      <p>
-        Compare Logistic Regression, Random Forest,
-        Extra Trees, XGBoost and fine-tuned CodeBERT.
-      </p>
-    </div>
-
-    <div class="panel method">
-      <div class="num">PHASE 04</div>
-      <h3>Robust evaluation</h3>
-      <p>
-        Use group-aware testing, validation-selected thresholds,
-        AP, F1 and cross-dataset transfer experiments.
-      </p>
-    </div>
-
-  </div>
-
-  <div class="panel panelpad" style="margin-top:14px">
-    <b style="font-size:12px">Feature groups</b>
-
-    <div class="grid three" style="margin-top:13px">
-      <div>
-        <span class="pill">F25</span>
-        <p style="font-size:11px">
-          Code size, control flow, pointers, arrays,
-          memory and string API usage.
-        </p>
-      </div>
-
-      <div>
-        <span class="pill">BOUNDSFEAT</span>
-        <p style="font-size:11px">
-          Bounds-related and write-pattern signals;
-          13 selected B13 features.
-        </p>
-      </div>
-
-      <div>
-        <span class="pill">CODEBERT</span>
-        <p style="font-size:11px">
-          Contextual source-code representation
-          learned through fine-tuning.
-        </p>
-      </div>
-    </div>
-  </div>
-
+<section id="data"><h2>Datasets</h2>
+  <div class="tw"><table><thead><tr><th>Dataset</th><th>Functions</th><th>Positives</th><th>Positive label</th><th>Split</th></tr></thead><tbody>
+  <tr><td>Juliet CWE-806</td><td>1,824</td><td>912 (50%)</td><td>Bad variant, exact by construction</td><td>Group split, 8 held-out variants</td></tr>
+  <tr><td>Big-Vul</td><td>26,593 (641 CVEs)</td><td>2,134 (8.03%)</td><td>Function modified by a CVE-fixing commit</td><td>Grouped by CVE</td></tr>
+  <tr><td>Draper VDISC</td><td>1,239,634</td><td>47,679 (3.85%)</td><td>Flagged CWE-119/120 by static analysis</td><td>Original partitions</td></tr></tbody></table></div>
+  <p class="note">The shared target is a CWE-119/120 label, not a manually confirmed buffer overflow.</p>
 </section>
 
-<!-- RESULTS -->
-<section id="results">
-
-  <div class="sectionhead">
-    <div>
-      <h2>Experimental results</h2>
-      <p>Selected values transcribed from Research Paper v5</p>
-    </div>
-    <span class="pill">REPORTED METRICS</span>
+<section id="method"><h2>Method</h2>
+  <div class="grid">
+    <div class="card"><h3>Leakage control</h3><p class="note">Splits follow the unit of dependence (testcase variant, CVE). Only pre-fix Big-Vul code is used. Thresholds are chosen on validation data, never on test data.</p></div>
+    <div class="card"><h3>25 features</h3><p class="note">Regex counts for size, control flow, pointers, allocation and copy or format APIs. No compilation or parsing.</p></div>
+    <div class="card"><h3>BoundsFeat</h3><p class="note">16 features (13 retained) on buffer capacity, length argument, array-writing loops and guards.</p></div>
+    <div class="card"><h3>Models</h3><p class="note">Logistic regression, random forest, extra trees, XGBoost, plus a fine-tuned CodeBERT as a separate deep reference.</p></div>
   </div>
-
-  <div class="panel panelpad">
-    <b style="font-size:12px">CodeBERT in-domain performance</b>
-
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Dataset</th>
-            <th>Precision</th>
-            <th>Recall</th>
-            <th>F1-score</th>
-            <th>Average precision</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>Big-Vul</td>
-            <td>0.6684</td>
-            <td>0.5896</td>
-            <td class="taggood">0.6266</td>
-            <td>0.6674</td>
-          </tr>
-
-          <tr>
-            <td>Draper VDISC</td>
-            <td>0.4148</td>
-            <td>0.6771</td>
-            <td class="taggood">0.5144</td>
-            <td>0.4012</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="notice">
-      These figures describe the specific in-domain experiments
-      in the paper. They are not universal model accuracy and
-      do not represent live code-screening predictions.
-    </div>
-  </div>
-
-  <div class="grid two" style="margin-top:14px">
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">What the paper indicates</b>
-      <p style="font-size:11px;margin-top:9px">
-        Lightweight features carry useful but limited signals.
-        Bounds-aware features improve some settings, especially
-        selected transfer directions, but the benefit is dataset-dependent.
-      </p>
-    </div>
-
-    <div class="panel panelpad">
-      <b style="font-size:12px">Generalization caution</b>
-      <p style="font-size:11px;margin-top:9px">
-        CodeBERT performs well in-domain on Big-Vul but
-        degrades substantially in Big-Vul-to-Draper transfer.
-        In-domain scores alone are insufficient.
-      </p>
-    </div>
-
-  </div>
-
+  <p class="note">Uncertainty uses CVE-cluster bootstrap on Big-Vul, because rows within one CVE are dependent.</p>
 </section>
 
-<!-- CODE SCREENING -->
-<section id="analysis">
+<section id="results"><h2>In-domain results</h2>
+  <p class="note">Test F1 at validation-selected thresholds, 25 features, original extractor.</p>
+  <h3>Big-Vul (CVE-cluster 95% CI for LR: 0.192 to 0.431)</h3><div id="c1"></div>
+  <h3 style="margin-top:22px">Draper</h3><div id="c2"></div>
+  <p class="note">Big-Vul differences between models mostly sit inside the uncertainty. LR&rsquo;s average-precision advantage is significant in paired CVE-level tests.</p>
+</section>
 
-  <div class="sectionhead">
-    <div>
-      <h2>Preliminary C/C++ code screening</h2>
-      <p>Browser-based pattern checks � No server or model required</p>
-    </div>
-    <span class="pill">RULE-BASED TOOL</span>
-  </div>
+<section id="transfer"><h2>Cross-dataset transfer</h2>
+  <p class="note">Logistic regression, target-calibrated threshold, 25 features.</p><div id="c3"></div>
+  <h3 style="margin-top:22px">Big-Vul to Draper: BoundsFeat against 25 features</h3>
+  <p class="note">Unified re-evaluation, logistic regression, target-calibrated F1. Concatenating both sets removes the benefit.</p><div id="c4"></div>
+  <div class="card warn"><p class="note" style="margin:0">Uncertainty differs by stage. Earlier LR and S1 tree-model transfers are single runs. BoundsFeat transfers are five-seed means. Unified transfers are three-seed means with intervals for selected configurations only.</p></div>
+</section>
 
-  <div class="toolgrid">
+<section id="codebert"><h2>CodeBERT</h2>
+  <p class="note">F1. Fine-tuned once per dataset, 384-token limit.</p><div id="c5"></div>
+  <p class="note">On Draper CodeBERT trained on only 5% of the data (50,000 functions). Transfer from Big-Vul to Draper gives F1 0.030 with the source threshold and 0.110 target-calibrated. The Big-Vul advantage may reflect dataset artefacts; this was not tested.</p>
+</section>
 
-    <div class="editor">
-      <div class="editorbar">
-        <span>? &nbsp; source.c</span>
-        <span>LOCAL ANALYSIS</span>
-      </div>
+<section id="demo"><h2>Why Juliet cannot measure detection</h2>
+  <p class="lead">The destination buffer holds 50 elements. Drag the slider to change how many elements the code writes.</p>
+  <label for="wr"><b id="wv">99</b> elements written</label>
+  <input type="range" id="wr" min="1" max="120" value="99">
+  <div class="buf" id="dbuf" role="img" aria-label="Buffer fill"></div>
+  <div class="card"><p style="margin:0" id="dres"></p></div>
+  <p class="note">In Juliet CWE-806, every Bad sample writes 99 elements and every Good sample writes 49. The feature overflow_margin therefore takes only two values (&minus;49 and +1), and the rule &ldquo;overflow_margin &lt; 0&rdquo; labels all 1,824 samples correctly. A model can score 100% without understanding bounds.</p>
+</section>
 
-      <textarea id="codeInput" spellcheck="false">#include <string.h>
+<section id="nb"><h2>Notebooks from GitHub</h2>
+  <p class="lead">Load your Kaggle notebooks and their saved results straight from a public repository.</p>
+  <label class="fl">Repository (owner/name or GitHub link) <input id="nbrepo" type="text" placeholder="myname/thesis-notebooks" style="width:100%;padding:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px"></label>
+  <label class="fl">Branch <input id="nbbr" type="text" value="main" style="width:160px;padding:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px"></label>
+  <button id="nbgo" type="button">Load repository</button>
+  <p class="note" id="nbst" aria-live="polite"></p>
+  <div id="nblist"></div><div id="nbout"></div>
+  <div class="card warn"><p class="note" style="margin:0">Only the outputs saved inside each notebook are shown. Nothing is trained or run here. For the scanner, commit a model.json to the repository and load it with one click.</p></div>
+</section>
 
-void copy_input(char *input) {
-    char buffer[8];
-    strcpy(buffer, input);
+<section id="analyzer"><h2>Code scanner</h2>
+  <div class="card warn"><p style="margin:0"><b>Built-in trained model.</b> The page ships with the paper&rsquo;s Big-Vul logistic regression (25 features, threshold 0.4664). You can replace it with another model.json below. Everything runs in your browser and nothing is uploaded.</p></div>
+  <div class="card"><h3>Model lab</h3>
+  <p class="note">Export these files from your Kaggle notebook, then add them here. Scores then come from your trained model, not from this page.</p>
+  <label class="fl">model.json (scaler, coefficients, threshold) <input type="file" id="fm" accept=".json"></label>
+  <label class="fl">Dataset CSV: a <code>label</code> column plus the feature columns, or a <code>code</code> column <input type="file" id="fd" accept=".csv"></label>
+  <label class="fl">Kaggle notebook (.ipynb), to view its code <input type="file" id="fn" accept=".ipynb"></label>
+  <button id="run" type="button">Evaluate dataset</button>
+  <div id="lab" aria-live="polite">Built-in model loaded: Big-Vul, 25 features, threshold 0.4664. Add a dataset CSV to evaluate it.</div></div>
+  <textarea id="src" spellcheck="false" aria-label="C or C++ source code">void copy(char *in) {
+    char buf[50];
+    strcpy(buf, in);
+    for (int i = 0; i <= 50; i++) buf[i] = in[i];
+    memcpy(buf, in, strlen(in));
 }</textarea>
-
-      <div style="padding:0 13px 14px;display:flex;gap:9px;flex-wrap:wrap">
-        <button class="btn primary" id="analyzeBtn">
-          Run preliminary screening ?
-        </button>
-
-        <button class="btn" id="clearBtn">Clear</button>
-        <button class="btn" id="exampleBtn">Load example</button>
-      </div>
-    </div>
-
-    <div class="panel toolside">
-      <h3>What this tool checks</h3>
-      <p>
-        Simple source-text patterns that may deserve manual review.
-        It does not compile or execute the submitted code.
-      </p>
-
-      <div class="check"><span>?</span> Unbounded string-copy patterns</div>
-      <div class="check"><span>?</span> Unbounded formatting patterns</div>
-      <div class="check"><span>?</span> Unbounded string input patterns</div>
-      <div class="check"><span>?</span> Bounded API usage indicators</div>
-      <div class="check"><span>?</span> Fixed-size character arrays</div>
-
-      <div class="notice">
-        A pattern match is not proof of a vulnerability.
-        No match does not prove code is safe.
-      </div>
-    </div>
-
-  </div>
-
-  <div id="analysisResult"
-       class="panel panelpad findings hidden"
-       aria-live="polite">
-  </div>
-
+  <button id="scan">Scan code</button><button class="g" id="clear">Clear</button>
+  <div id="out" aria-live="polite"></div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-
-  <div class="sectionhead">
-    <div>
-      <h2>About this research</h2>
-      <p>Scope, interpretation and limitations</p>
-    </div>
-  </div>
-
-  <div class="panel panelpad">
-    <p style="font-size:12px">
-      This research studies how lightweight source-code features,
-      bounds-aware features and a transformer-based model behave
-      when detecting buffer overflow vulnerabilities across
-      heterogeneous C/C++ datasets.
-    </p>
-
-    <div class="grid three">
-
-      <div>
-        <b style="font-size:11px">Research scope</b>
-        <p style="font-size:10px">
-          Comparative experimental evaluation, not a
-          production-ready vulnerability scanner.
-        </p>
-      </div>
-
-      <div>
-        <b style="font-size:11px">Known limitations</b>
-        <p style="font-size:10px">
-          Regex-based screening can miss macros, complex syntax,
-          data flow and interprocedural context.
-        </p>
-      </div>
-
-      <div>
-        <b style="font-size:11px">Next integration step</b>
-        <p style="font-size:10px">
-          Connect the exact trained model, preprocessing and
-          feature extractor before claiming ML-based live predictions.
-        </p>
-      </div>
-
-    </div>
-  </div>
-
+<section id="limits"><h2>Limitations</h2>
+  <div class="card"><ul style="margin:0;padding-left:20px">
+    <li>Labels were not manually verified, and function-level classification ignores calling context.</li>
+    <li>Big-Vul and Draper labels come from commits and static analysers, so both may contain noise that this study did not measure.</li>
+    <li>CodeBERT was trained once per dataset and transferred in one direction only.</li>
+    <li>Unified experiments use a re-implemented 25-feature extractor, so their scores differ from the original ones.</li>
+    <li>A function-level model of this kind is a cheap pre-filter at best: four of five alerts on Big-Vul are false.</li>
+  </ul></div>
 </section>
 
-<footer class="footer">
-  <span>� C-SHIELD � Undergraduate thesis research</span>
-  <span>Machine Learning � Software Security � Buffer Overflow Detection</span>
-</footer>
+<section id="defense"><h2>Defense guide</h2>
+  <p class="lead">Use this section to rehearse: a time plan and the questions the committee is most likely to ask.</p>
+  <h3>Suggested 10-minute plan</h3>
+  <div class="tw"><table class="plan"><tbody>
+  <tr><td>1 min</td><td>Problem: buffer overflows (CWE-119/120) and why evaluation of ML detectors is unreliable</td></tr>
+  <tr><td>1 min</td><td>Three datasets and the leakage-controlled protocol</td></tr>
+  <tr><td>1 min</td><td>Juliet demo: one comparison solves the benchmark</td></tr>
+  <tr><td>2 min</td><td>In-domain results and uncertainty (Big-Vul F1 0.296, Draper 0.464)</td></tr>
+  <tr><td>2 min</td><td>Transfer: 5.0% against 39.0% loss, and what explains it</td></tr>
+  <tr><td>1 min</td><td>BoundsFeat: lower ceiling, smaller transfer loss</td></tr>
+  <tr><td>1 min</td><td>CodeBERT: strong on Big-Vul, collapses on transfer</td></tr>
+  <tr><td>1 min</td><td>Limitations and future work</td></tr></tbody></table></div>
+  <h3 style="margin-top:26px">Questions the committee may ask</h3>
+  <details><summary>Why is the F1 score so low?</summary><p>The 25 features carry no bounds or data-flow information, and labels are at function level. On Big-Vul the AP lift is only 3.0. False alarms are driven by function size. Label quality may also limit the ceiling, but this study did not measure it.</p></details>
+  <details><summary>Does mixed-label data mean the labels are noisy?</summary><p>No. In Big-Vul a function is positive if the fixing commit modified it, so CVEs with both classes are expected. That alone does not establish label noise. Labels were not manually verified.</p></details>
+  <details><summary>Why did Juliet give 100%?</summary><p>Every Bad sample writes 99 elements into a 50-element buffer and every Good sample writes 49, so one comparison separates them. Juliet checks that the pipeline works, not detection ability.</p></details>
+  <details><summary>Why not simply use CodeBERT?</summary><p>It reaches F1 0.63 on Big-Vul but only 0.03 to 0.11 after transfer to Draper, and 0.51 against 0.48 on Draper in-domain. It was trained once per dataset. The Big-Vul gap may come from dataset artefacts, which was not tested.</p></details>
+  <details><summary>What does BoundsFeat add?</summary><p>It has a lower in-domain ceiling, but Big-Vul to Draper loses 25% to 32% of F1 against 49% to 77% for the 25 features. The effect comes from write-pattern features, not capacity, and disappears when the sets are concatenated.</p></details>
+  <details><summary>Why is transfer asymmetric?</summary><p>The datasets are distinguishable within each class (ROC-AUC 0.65 and 0.79), models rely on different features, and the positive classes differ in CWE mix. These are supported explanations, not proven causes.</p></details>
+  <details><summary>Is the code scanner a machine-learning model?</summary><p>No. It is a rule-based pattern screen that runs in the browser and is not evaluated in the paper.</p></details>
+  <details><summary>What would you do next?</summary><p>Repeat on de-duplicated benchmarks such as PrimeVul, add data flow to resolve capacities, add calling context, run CodeBERT with several seeds and in the Draper to Big-Vul direction, and combine the classifier with a static analyser.</p></details>
+</section>
 
-</div>
+<section id="paper"><h2>Paper</h2>
+  <p>Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C/C++ Programs.</p>
+  <p><a href="./research/Buffer_Overflow_Detection_Final_Paper_Corrected.pdf">Open the PDF</a></p>
+</section>
+<footer>C-SHIELD research platform. All figures are taken from the final paper.</footer>
 </main>
-</div>
-
-<div class="toast" id="toast" role="status"></div>
 
 <script>
-const $ = selector => document.querySelector(selector);
-
-const toast = message => {
-  const element = $('#toast');
-  element.textContent = message;
-  element.classList.add('show');
-
-  setTimeout(() => {
-    element.classList.remove('show');
-  }, 2400);
+// Hero buffer: 50 cells inside, 49 overflow
+(function(){var b=document.querySelector('.buf'),h='';for(var i=0;i<99;i++)h+='<i'+(i>=50?' class="o"':'')+'></i>';b.innerHTML=h;})();
+</script>
+<script>
+// Bar charts (data from the paper)
+function chart(id,rows,max,cls){
+  var el=document.getElementById(id),h='';
+  rows.forEach(function(r){
+    var c=r[2]||cls||'';
+    h+='<div class="bar"><span>'+r[0]+'</span><span class="t"><b class="'+c+'" style="width:'+(r[1]/max*100)+'%"></b></span><span>'+r[1].toFixed(3)+'</span></div>';
+  });
+  el.innerHTML=h;
+}
+chart('c1',[['Logistic regression',.296],['XGBoost',.257],['Extra trees',.249],['Random forest',.245]],.7);
+chart('c2',[['Extra trees',.464],['Random forest',.455],['Logistic regression',.394],['XGBoost',.325]],.7);
+chart('c3',[['Big-Vul in-domain',.296,'s'],['Draper to Big-Vul (5.0% loss)',.281,'s'],['Draper in-domain',.394,'s'],['Big-Vul to Draper (39.0% loss)',.240,'r']],.7);
+chart('c4',[['25 features',.211,'r'],['BoundsFeat (13)',.349,'s'],['25 + BoundsFeat',.231,'r']],.7);
+chart('c5',[['CodeBERT Big-Vul',.627,'a'],['Best features Big-Vul (LR)',.296],['CodeBERT Draper in-domain',.514,'a'],['Best features Draper',.478],['CodeBERT Big-Vul to Draper',.110,'a']],.7);
+</script>
+<script>
+// Scroll spy
+var links=[].slice.call(document.querySelectorAll('#side a'));
+var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').replace('#',''))});
+var S='';
+function route(){
+  var h=location.hash.replace('#','');S=document.getElementById(h)&&document.getElementById(h).tagName==='SECTION'?h:'home';
+  document.querySelectorAll('main>section').forEach(function(x){x.style.display=(S&&x.id!==S)?'none':''});
+  var ft=document.querySelector('footer');if(ft)ft.style.display=S?'none':'';
+  if(S){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+S)});window.scrollTo(0,0)}else spy();
+}
+function spy(){if(S)return;var y=window.scrollY+120,k=0;secs.forEach(function(s,i){if(s.offsetTop<=y)k=i});links.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+window.addEventListener('scroll',spy,{passive:true});window.addEventListener('hashchange',route);route();
+</script>
+<script>
+// ---- Model lab: real scoring from a model exported from Kaggle ----
+// Built-in model: Big-Vul, 25 features, logistic regression (exported from the thesis notebook)
+var MODEL={"features":["code_length","line_count","token_count","identifier_count","numeric_constant_count","loops","conditions","function_definitions","function_calls","pointer_indicators","array_access","malloc_calls","calloc_calls","realloc_calls","free_calls","memcpy_calls","memmove_calls","memset_calls","strcpy_calls","strncpy_calls","strcat_calls","strncat_calls","sprintf_calls","snprintf_calls","sizeof_usage"],"mean":[1092.2969839773798,36.869415645617345,101.89825636192272,94.80909519321395,6.065127238454289,0.7554194156456173,4.662252591894439,3.097785108388313,15.475589066918001,8.059283694627709,1.853393025447691,0.014184731385485391,0.007681432610744581,0.003110273327049953,0.06248821866163996,0.06804901036757775,0.0024976437323279924,0.04453345900094251,0.007587181903864279,0.006644674835061263,0.0031573986804901036,0.0005655042412818096,0.01767200754005655,0.016776625824693685,0.3429311969839774],"scale":[2724.789290112906,79.3577486394448,223.7739105043468,206.44869689764687,18.85127564659947,2.4781669326821856,13.634729946457433,6.320828993564506,33.641757939276815,41.03721640314296,9.355813148279104,0.17158275178285398,0.14941732990894407,0.07060887808545768,0.7521612160388476,0.45035001724385126,0.06471412698908782,0.29629473389329525,0.177661326205505,0.20595094499883262,0.13325272635300672,0.042313634158257105,0.4753278047996648,0.3451582107429582,1.9487965991118894],"coef":[-0.25661087140093397,1.4621520562128716,-1.1322057166901494,0.6480218166781266,0.26503268428962357,0.03039440749497112,-0.2545445564406803,-0.12160015804713407,0.088148641940598,0.0026955410661579945,-0.054687550558302586,0.10416574305625921,0.03110996008198605,0.031247503410681405,-0.04471868343409075,0.10261184118205376,0.025668444529873685,-0.029753750669388925,0.1208982809751507,0.02765703695825475,-0.06442905694517977,0.24958989750374178,0.10417019731239656,0.003764546769818816,-0.009747084219154633],"intercept":-0.12788464468361846,"threshold":0.4664377566934953},ROWS=null,NB=null;
+var ORDER=['code_length','line_count','token_count','identifier_count','numeric_constant_count','loops','conditions','function_definitions','function_calls','pointer_indicators','array_access','malloc_calls','calloc_calls','realloc_calls','free_calls','memcpy_calls','memmove_calls','memset_calls','strcpy_calls','strncpy_calls','strcat_calls','strncat_calls','sprintf_calls','snprintf_calls','sizeof_usage'];
+function cnt(t,re){var m=t.match(re);return m?m.length:0}
+// Python's \w and \b are Unicode-aware; these helpers reproduce that in JavaScript
+var W='[\\p{L}\\p{N}_]',D='\\p{Nd}',LB='(?<!'+W+')',RB='(?!'+W+')';
+function U(src){return new RegExp(src,'gu')}
+var RX={
+  tok:U(LB+'[A-Za-z_]'+W+'*'+RB+'|(?:'+D+'+\\.'+D+'+|'+D+'+)'),
+  ident:U(LB+'[A-Za-z_]'+W+'*'+RB),
+  num:U(LB+D+'+(?:\\.'+D+'+)?'+RB),
+  loops:U(LB+'(?:for|while|do)'+RB),
+  cond:U(LB+'(?:if|else if|switch|case)'+RB),
+  fdef:U(LB+'[A-Za-z_]'+W+'*\\s*\\([^;{}]*\\)\\s*\\{'),
+  call:U(LB+'[A-Za-z_]'+W+'*\\s*\\('),
+  arr:U('\\[[^\\]]*\\]'),
+  size:U(LB+'sizeof'+RB)
+};
+var API=['malloc','calloc','realloc','free','memcpy','memmove','memset','strcpy','strncpy','strcat','strncat','sprintf','snprintf'].map(function(n){return[n+'_calls',U(LB+n+'\\s*\\(')]});
+// JavaScript port of extract_code_features_v3 (thesis-part-3 notebook, "exact original feature extractor")
+function extract(code){
+  code=String(code);var f={};
+  var parts=code.split(/\r\n|[\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029]/);if(parts.length&&parts[parts.length-1]==='')parts.pop();
+  f.code_length=Array.from(code).length;f.line_count=parts.length+(code?1:0);
+  f.token_count=cnt(code,RX.tok);f.identifier_count=cnt(code,RX.ident);f.numeric_constant_count=cnt(code,RX.num);
+  f.loops=cnt(code,RX.loops);f.conditions=cnt(code,RX.cond);f.function_definitions=cnt(code,RX.fdef);f.function_calls=cnt(code,RX.call);
+  f.pointer_indicators=code.split('*').length-1;f.array_access=cnt(code,RX.arr);
+  API.forEach(function(a){f[a[0]]=cnt(code,a[1])});
+  f.sizeof_usage=cnt(code,RX.size);
+  return f;
+}
+function notC(c){
+  if(!c.trim())return 'the box is empty';
+  if(/^\s*(def\s+\w+\s*\(|import\s+\w|from\s+\w+\s+import|class\s+\w+\s*[:(]|print\s*\()/m.test(c)||/\belif\b|\bself\./.test(c))return 'it looks like Python';
+  if(/\b(function\s+\w+\s*\(|console\.log|const\s+\w+\s*=|let\s+\w+\s*=)|=>/.test(c))return 'it looks like JavaScript';
+  if(/\b(public\s+(static\s+)?(class|void)|System\.out)/.test(c))return 'it looks like Java';
+  if(c.length>60&&c.indexOf(';')<0&&c.indexOf('{')<0)return 'it has no C-style statements';
+  return '';
+}
+function sig(z){return 1/(1+Math.exp(-z))}
+function score(f){
+  var z=MODEL.intercept,parts=[];
+  MODEL.features.forEach(function(n,i){var x=+f[n]||0,v=(x-MODEL.mean[i])/(MODEL.scale[i]||1),w=MODEL.coef[i]*v;z+=w;parts.push([n,w])});
+  parts.sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});
+  var p=sig(z);return{p:p,flag:p>=MODEL.threshold,top:parts.slice(0,3)};
+}
+function readFile(file,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsText(file)}
+function labmsg(t){var d=document.getElementById('lab');d.textContent=t}
+function parseCSV(t){
+  var rows=[],row=[],q=false,v='',i,ch;
+  for(i=0;i<t.length;i++){ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}
+    else if(ch==='"')q=true;else if(ch===','){row.push(v);v=''}
+    else if(ch==='\n'){row.push(v);rows.push(row);row=[];v=''}else if(ch!=='\r')v+=ch}
+  if(v||row.length){row.push(v);rows.push(row)}return rows;
+}
+document.getElementById('fm').onchange=function(e){
+  readFile(e.target.files[0],function(t){try{var m=JSON.parse(t);
+    ['features','mean','scale','coef','intercept','threshold'].forEach(function(k){if(!(k in m))throw new Error('missing “'+k+'”')});
+    MODEL=m;labmsg('Model loaded: '+m.features.length+' features, threshold '+m.threshold+'.');scan()}catch(x){MODEL=null;labmsg('model.json is not valid: '+x.message)}});
+};
+document.getElementById('fd').onchange=function(e){
+  readFile(e.target.files[0],function(t){ROWS=parseCSV(t);labmsg('Dataset loaded: '+(ROWS.length-1)+' rows. Press Evaluate dataset.')});
+};
+document.getElementById('fn').onchange=function(e){
+  readFile(e.target.files[0],function(t){try{var nb=JSON.parse(t),n=0,out=[];
+    (nb.cells||[]).forEach(function(c){if(c.cell_type==='code'){n++;out.push('# cell '+n+'\n'+(Array.isArray(c.source)?c.source.join(''):c.source))}});
+    NB=out.join('\n\n');var d=document.getElementById('lab');d.innerHTML='';
+    var det=document.createElement('details'),su=document.createElement('summary'),pre=document.createElement('pre');
+    su.textContent='Notebook loaded: '+n+' code cells (click to view)';pre.textContent=NB;pre.style.overflow='auto';pre.style.maxHeight='320px';
+    det.appendChild(su);det.appendChild(pre);d.appendChild(det)}catch(x){labmsg('Notebook could not be read: '+x.message)}});
+};
+document.getElementById('run').onclick=function(){
+  if(!MODEL)return labmsg('Add model.json first.');
+  if(!ROWS||ROWS.length<2)return labmsg('Add a dataset CSV first.');
+  var h=ROWS[0].map(function(x){return x.trim()}),li=h.indexOf('label'),ci=h.indexOf('code');
+  if(li<0)return labmsg('The CSV needs a “label” column (1 = vulnerable, 0 = not).');
+  var haveF=MODEL.features.every(function(n){return h.indexOf(n)>=0});
+  if(!haveF&&ci<0)return labmsg('The CSV needs either all feature columns or a “code” column.');
+  var sc=[],tp=0,fp=0,fn=0,tn=0,P=0,i;
+  for(i=1;i<ROWS.length;i++){var r=ROWS[i];if(r.length<h.length)continue;
+    var f={};if(haveF)MODEL.features.forEach(function(n){f[n]=r[h.indexOf(n)]});else f=extract(r[ci]);
+    var y=+r[li]===1,s=score(f);sc.push([s.p,y]);if(y)P++;
+    if(s.flag&&y)tp++;else if(s.flag)fp++;else if(y)fn++;else tn++}
+  sc.sort(function(a,b){return b[0]-a[0]});var hit=0,ap=0;
+  sc.forEach(function(x,k){if(x[1]){hit++;ap+=hit/(k+1)}});ap=P?ap/P:0;
+  var pr=tp+fp?tp/(tp+fp):0,rc=tp+fn?tp/(tp+fn):0,f1=pr+rc?2*pr*rc/(pr+rc):0;
+  var d=document.getElementById('lab');d.innerHTML='';
+  var t=document.createElement('table');
+  [['Features from',haveF?'CSV columns (exact)':'JavaScript port of extract_code_features_v3'],['Rows',sc.length+' ('+P+' vulnerable)'],['Threshold',MODEL.threshold],['Precision',pr.toFixed(4)],['Recall',rc.toFixed(4)],['F1',f1.toFixed(4)],['Average precision',ap.toFixed(4)],['TP / FP / FN / TN',tp+' / '+fp+' / '+fn+' / '+tn]].forEach(function(x){
+    var tr=t.insertRow();tr.insertCell().textContent=x[0];tr.insertCell().textContent=x[1]});
+  d.appendChild(t);
 };
 
-// Mobile sidebar
-const sidebar = $('#sidebar');
-
-$('#menuBtn').addEventListener('click', () => {
-  sidebar.classList.toggle('open');
-});
-
-// Navigation
-document.querySelectorAll('.nav a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.querySelectorAll('.nav a').forEach(item => {
-      item.classList.remove('active');
-    });
-
-    link.classList.add('active');
-    $('#crumb').textContent = link.textContent.trim();
-    sidebar.classList.remove('open');
+// Rule-based scanner
+var RULES=[
+ [/\bgets\s*\(/,'h','gets()','Cannot limit input length. Use fgets with a size.'],
+ [/\b(strcpy|wcscpy|stpcpy)\s*\(/,'h','Unbounded copy','Use strncpy, strlcpy or snprintf with sizeof(destination).'],
+ [/\b(strcat|wcscat)\s*\(/,'h','Unbounded concatenation','Use strncat with the remaining capacity.'],
+ [/\b(sprintf|vsprintf)\s*\(/,'h','Unbounded format','Use snprintf with sizeof(destination).'],
+ [/\bscanf\s*\([^)]*%s/,'h','scanf %s without width','Add a field width, for example %49s.'],
+ [/\b(memcpy|memmove|strncpy|strncat)\s*\([^;]*,[^;]*,\s*(?!sizeof)[^;]*\)/,'m','Copy with a computed length','Check the length against the destination capacity before copying.'],
+ [/for\s*\([^;]*;[^;]*<=[^;]*;[^)]*\)[^;{]*\[/,'m','Loop bound uses <=','A <= bound on an array write is a classic off-by-one.']
+];
+function scan(){
+  var lines=document.getElementById('src').value.split('\n'),out=document.getElementById('out'),found=[];
+  lines.forEach(function(l,i){RULES.forEach(function(r){if(r[0].test(l))found.push({n:i+1,s:r[1],t:r[2],a:r[3],c:l.trim()})})});
+  out.innerHTML='';
+  var code=document.getElementById('src').value;
+  var nonC=notC(code);
+  if(nonC){var w=document.createElement('div');w.className='card warn';w.textContent='This does not look like C or C++ ('+nonC+'). The model was trained on C and C++ functions only, so no model score is shown. Paste a C or C++ function.';out.appendChild(w)}
+  else if(MODEL){var r=score(extract(code)),m=document.createElement('div');m.className='card';
+    m.textContent='Model score '+r.p.toFixed(4)+' (flag threshold '+MODEL.threshold.toFixed(4)+'): '+(r.flag?'flagged as possibly vulnerable.':'not flagged.')+' Strongest features: '+r.top.map(function(x){return x[0]+(x[1]>0?' (+)':' (-)')}).join(', ')+'. The score is not a calibrated probability, and about four in five functions flagged on Big-Vul were false alarms, so treat a flag as a reason to review the code. Features come from a JavaScript port of extract_code_features_v3 from the notebook.';
+    out.appendChild(m)}
+  var p=document.createElement('p');p.style.marginTop='14px';
+  p.textContent=found.length?found.length+' pattern(s) found. Review each one; a match is not a confirmed vulnerability.':'No risky patterns matched. This does not prove the code is safe.';
+  out.appendChild(p);
+  found.forEach(function(f){
+    var d=document.createElement('div');d.className='f'+(f.s==='h'?' h':'');
+    var b=document.createElement('b');b.textContent='Line '+f.n+': '+f.t;
+    var c=document.createElement('code');c.textContent=f.c;
+    var a=document.createElement('div');a.textContent=f.a;
+    d.appendChild(b);d.appendChild(c);d.appendChild(a);out.appendChild(d);
   });
-});
+}
+document.getElementById('scan').onclick=scan;
+document.getElementById('clear').onclick=function(){document.getElementById('src').value='';document.getElementById('out').innerHTML=''};
+scan();
 
-// Dataset search
-$('#datasetSearch').addEventListener('input', event => {
-  const query = event.target.value.toLowerCase();
-  let visible = 0;
+// Juliet shortcut demo
+var wr=document.getElementById('wr');
+function demo(){
+  var n=+wr.value,cap=50,m=cap-n,h='';
+  document.getElementById('wv').textContent=n;
+  for(var i=0;i<Math.max(n,cap);i++)h+='<i'+(i>=cap?' class="o"':'')+(i>=n?' style="opacity:.25"':'')+'></i>';
+  document.getElementById('dbuf').innerHTML=h;
+  document.getElementById('dres').textContent='overflow_margin = '+cap+' - '+n+' = '+m+'. Rule “overflow_margin < 0”: '+(m<0?'flagged as vulnerable ('+(-m)+' element(s) written past the end).':'not flagged.');
+}
+wr.oninput=demo;demo();
+</script>
 
-  document.querySelectorAll('.dataset-card').forEach(card => {
-    const matches =
-      card.dataset.search.includes(query) ||
-      card.innerText.toLowerCase().includes(query);
 
-    card.classList.toggle('hidden', !matches);
-
-    if (matches) visible++;
-  });
-
-  $('#noDatasets').classList.toggle('hidden', visible !== 0);
-});
-
-// Example code
-const examples = {
-  unsafe: `#include <string.h>
-
-void copy_input(char *input) {
-    char buffer[8];
-    strcpy(buffer, input);
-}`,
-
-  safer: `#include <string.h>
-
-void copy_input(const char *input) {
-    char buffer[32];
-
-    if (input != NULL) {
-        snprintf(buffer, sizeof(buffer), "%s", input);
-    }
-}`
-};
-
-$('#exampleBtn').addEventListener('click', () => {
-  $('#codeInput').value = examples.unsafe;
-  toast('Example code loaded');
-});
-
-$('#clearBtn').addEventListener('click', () => {
-  $('#codeInput').value = '';
-  $('#analysisResult').classList.add('hidden');
-  toast('Editor cleared');
-});
-
-// Source-code pattern screening
-function runChecks(code) {
-  const findings = [];
-  const lines = code.split('\n');
-
-  const add = (name, severity, description, line) => {
-    findings.push({
-      name,
-      severity,
-      description,
-      line
+<script>
+(function(){
+  var out=document.getElementById('nbout'),list=document.getElementById('nblist'),st=document.getElementById('nbst'),repo='',branch='main';
+  function say(t){st.textContent=t}
+  function raw(p){return 'https://raw.githubusercontent.com/'+repo+'/'+branch+'/'+p.split('/').map(encodeURIComponent).join('/')}
+  function getj(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+  function btn(label,fn){var b=document.createElement('button');b.type='button';b.className='g';b.textContent=label;b.onclick=fn;list.appendChild(b)}
+  function box(txt,max){var r=document.createElement('pre');r.textContent=txt;r.style.cssText='overflow:auto;max-height:'+max+'px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:6px;font-size:13px';return r}
+  function applyModel(m){
+    ['features','mean','scale','coef','intercept','threshold'].forEach(function(k){if(!(k in m))throw new Error('missing “'+k+'”')});
+    MODEL=m;document.getElementById('lab').textContent='Model loaded from GitHub: '+m.features.length+' features, threshold '+m.threshold+'.';scan();
+  }
+  function render(nb,path){
+    out.innerHTML='';var h=document.createElement('h3');h.textContent=path;out.appendChild(h);
+    (nb.cells||[]).forEach(function(c,i){
+      var src=Array.isArray(c.source)?c.source.join(''):(c.source||'');
+      if(c.cell_type==='markdown'){var p=document.createElement('p');p.className='note';p.style.whiteSpace='pre-wrap';p.textContent=src;out.appendChild(p)}
+      else if(c.cell_type==='code'){
+        var d=document.createElement('details'),s=document.createElement('summary');s.textContent='Code cell '+(i+1);d.appendChild(s);d.appendChild(box(src,300));out.appendChild(d);
+        (c.outputs||[]).forEach(function(o){
+          var t=o.text||(o.data&&o.data['text/plain']);
+          if(o.data&&o.data['image/png']){var im=document.createElement('img');im.src='data:image/png;base64,'+String(o.data['image/png']).replace(/\s/g,'');im.alt='Notebook output image';im.style.maxWidth='100%';out.appendChild(im)}
+          else if(t){out.appendChild(box((Array.isArray(t)?t.join(''):t).slice(0,4000),260))}
+        });
+      }
     });
+  }
+  document.getElementById('nbgo').onclick=function(){
+    repo=document.getElementById('nbrepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+    branch=document.getElementById('nbbr').value.trim()||'main';
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say('Enter the repository as owner/name, for example myname/thesis-notebooks.');
+    list.innerHTML='';out.innerHTML='';say('Loading the file list.');
+    getj('https://api.github.com/repos/'+repo+'/git/trees/'+encodeURIComponent(branch)+'?recursive=1').then(function(d){
+      var f=(d.tree||[]).filter(function(x){return x.type==='blob'});
+      var nbs=f.filter(function(x){return /\.ipynb$/i.test(x.path)}),ms=f.filter(function(x){return /(^|\/)model\.json$/i.test(x.path)});
+      say(nbs.length+' notebook(s) and '+ms.length+' model file(s) found'+(d.truncated?' (list truncated)':'')+'.');
+      nbs.slice(0,60).forEach(function(x){btn(x.path,function(){say('Loading '+x.path);getj(raw(x.path)).then(function(nb){render(nb,x.path);say('Showing '+x.path)}).catch(function(e){say('Could not open the notebook ('+e.message+').')})})});
+      ms.forEach(function(x){btn('Use '+x.path+' in the scanner',function(){getj(raw(x.path)).then(function(m){applyModel(m);say('Model loaded. Open the Code scanner section to use it.')}).catch(function(e){say('Could not load the model ('+e.message+').')})})});
+    }).catch(function(e){say('Could not read the repository ('+e.message+'). It must be public, the name and branch must be right, and this page must be opened from your computer or GitHub Pages, not inside a preview.')});
   };
-
-  const patterns = [
-    [
-      /\bstrcpy\s*\(/,
-      'strcpy()',
-      'HIGH',
-      'Copies a string without an explicit destination-size argument.'
-    ],
-    [
-      /\bstrcat\s*\(/,
-      'strcat()',
-      'HIGH',
-      'Appends a string without an explicit destination-capacity argument.'
-    ],
-    [
-      /\bsprintf\s*\(/,
-      'sprintf()',
-      'HIGH',
-      'Formats output without a destination-size parameter.'
-    ],
-    [
-      /\bgets\s*\(/,
-      'gets()',
-      'HIGH',
-      'Reads input without a destination limit.'
-    ],
-    [
-      /\bscanf\s*\(\s*[^,]+,\s*[^;]*%s/,
-      'scanf("%s")',
-      'MEDIUM',
-      'An unbounded %s conversion may overflow the receiving array.'
-    ],
-    [
-      /\bmemcpy\s*\(/,
-      'memcpy()',
-      'MEDIUM',
-      'Review the copy length and destination capacity carefully.'
-    ],
-    [
-      /\bmemmove\s*\(/,
-      'memmove()',
-      'MEDIUM',
-      'Review the move length and destination capacity carefully.'
-    ]
-  ];
-
-  lines.forEach((line, index) => {
-    patterns.forEach(([regex, name, severity, description]) => {
-      if (regex.test(line)) {
-        add(name, severity, description, index + 1);
-      }
-    });
-  });
-
-  // Fixed-size character arrays
-  const arrays = [
-    ...code.matchAll(
-      /\b(?:char|wchar_t)\s+(\w+)\s*\[\s*(\d+)\s*\]/g
-    )
-  ];
-
-  arrays.forEach(match => {
-    const lineNumber =
-      code.slice(0, match.index).split('\n').length;
-
-    add(
-      'Fixed-size array: ' + match[1],
-      'INFO',
-      `Array ${match[1]} has a declared capacity of ${match[2]}. Check every write against that capacity.`,
-      lineNumber
-    );
-  });
-
-  return findings;
-}
-
-// Escape user-controlled code before rendering
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[character]);
-}
-
-// Run analysis
-function analyze() {
-  const code = $('#codeInput').value;
-
-  if (!code.trim()) {
-    toast('Paste C/C++ source code first');
-    return;
-  }
-
-  const findings = runChecks(code);
-  const box = $('#analysisResult');
-
-  box.classList.remove('hidden');
-
-  const high = findings.filter(
-    item => item.severity === 'HIGH'
-  ).length;
-
-  const medium = findings.filter(
-    item => item.severity === 'MEDIUM'
-  ).length;
-
-  const info = findings.filter(
-    item => item.severity === 'INFO'
-  ).length;
-
-  let html = `
-    <div style="display:flex;justify-content:space-between;
-    align-items:center;gap:10px;flex-wrap:wrap">
-
-      <div>
-        <div class="eyebrow">SCREENING REPORT</div>
-        <h3 style="margin:5px 0 0;font-size:16px">
-          ${findings.length ? 'Review recommended' : 'No listed patterns detected'}
-        </h3>
-      </div>
-
-      <button class="btn" id="exportReport">
-        Export report ?
-      </button>
-    </div>
-
-    <div class="grid three" style="margin:14px 0">
-
-      <div class="metric">
-        <div class="label">High-priority patterns</div>
-        <div class="value" style="color:var(--red)">${high}</div>
-      </div>
-
-      <div class="metric">
-        <div class="label">Review patterns</div>
-        <div class="value" style="color:var(--amber)">${medium}</div>
-      </div>
-
-      <div class="metric">
-        <div class="label">Informational</div>
-        <div class="value">${info}</div>
-      </div>
-
-    </div>
-  `;
-
-  if (findings.length) {
-    html += '<b style="font-size:11px">Findings</b>';
-
-    findings.forEach(item => {
-      let severityClass = 'low';
-
-      if (item.severity === 'HIGH') {
-        severityClass = 'high';
-      } else if (item.severity === 'MEDIUM') {
-        severityClass = 'medium';
-      }
-
-      html += `
-        <div class="finding">
-
-          <span class="severity ${severityClass}">
-            ${item.severity}
-          </span>
-
-          <strong>
-            ${escapeHtml(item.name)}
-            ${item.line ? ' � line ' + item.line : ''}
-          </strong>
-
-          <p>${escapeHtml(item.description)}</p>
-
-        </div>
-      `;
-    });
-
-  } else {
-    html += `
-      <p style="font-size:11px;color:var(--muted);margin-top:12px">
-        This lightweight checker did not find any of its
-        listed patterns. It cannot establish that the
-        program is secure.
-      </p>
-    `;
-  }
-
-  html += `
-    <div class="notice">
-      Preliminary rule-based screening only. This is not a
-      trained ML model, compiler, static-analysis engine or
-      proof of vulnerability/safety. Manually inspect every finding.
-    </div>
-  `;
-
-  box.innerHTML = html;
-
-  // Export screening report
-  $('#exportReport').addEventListener('click', () => {
-    const report =
-      'C-SHIELD PRELIMINARY SCREENING REPORT'
-      'Generated: ' + new Date().toISOString() + '\\n\\n' +
-
-      (
-        findings.length
-          ? findings.map(item =>
-              `${item.severity}: ${item.name}` +
-              `${item.line ? ' (line ' + item.line + ')' : ''}\n` +
-              item.description
-            ).join('\n\n')
-          : 'No listed patterns detected.'
-      ) +
-
-      '\n\nDisclaimer: Rule-based preliminary screening only; not proof of vulnerability or safety.';
-
-    const file = new Blob([report], {
-      type: 'text/plain'
-    });
-
-    const url = URL.createObjectURL(file);
-    const link = document.createElement('a');
-
-    link.href = url;
-    link.download = 'cshield-screening-report.txt';
-    link.click();
-
-    URL.revokeObjectURL(file);
-    toast('Report downloaded');
-  });
-
-  box.scrollIntoView({
-    behavior:'smooth',
-    block:'nearest'
-  });
-}
-
-$('#analyzeBtn').addEventListener('click', analyze);
-
-// Download research summary
-$('#downloadSummary').addEventListener('click', () => {
-
-  const summary = `
-C-SHIELD RESEARCH SUMMARY
-
-Title:
-Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C Programs
-
-Datasets:
-Juliet CWE-806, Big-Vul, Draper VDISC
-
-Features:
-25 lightweight features; 13 selected BoundsFeat B13 features
-
-Models:
-Logistic Regression, Random Forest, Extra Trees, XGBoost, CodeBERT
-
-CodeBERT Big-Vul:
-Precision 0.6684
-Recall 0.5896
-F1 0.6266
-AP 0.6674
-
-CodeBERT Draper:
-Precision 0.4148
-Recall 0.6771
-F1 0.5144
-AP 0.4012
-
-Live checker:
-Rule-based preliminary screening, not trained ML.
-`;
-
-  const file = new Blob([summary], {
-    type:'text/plain'
-  });
-
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = 'cshield-research-summary.txt';
-  link.click();
-
-  URL.revokeObjectURL(url);
-  toast('Research summary downloaded');
-});
+})();
 </script>
 </body>
 </html>
-
-
