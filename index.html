@@ -79,25 +79,497 @@ main{padding:0 18px 60px}
 .bar{grid-template-columns:1fr 60px}.bar .t{grid-column:1/-1;order:3}
 .buf i{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#topbar{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;align-items:center;gap:26px;padding:12px 32px;background:#050e1d;border-bottom:1px solid #12304f;color:#eaf3ff}
+body.homeview #topbar{display:flex}
+body.homeview{display:block}
+body.homeview #side{display:none}
+body.homeview main{padding:0}
+body.homeview #home{max-width:none;margin:0;padding:0;min-height:0}
+#topbar .bd{display:flex;align-items:center;gap:12px;font:700 19px Georgia,serif;color:#fff;text-decoration:none}
+#topbar .bd small{display:block;font:400 12px system-ui,sans-serif;color:#8fb2d4}
+#topbar nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+#topbar nav a{color:#c8dcf0;text-decoration:none;font-size:15px;padding:8px 2px;border-bottom:2px solid transparent}
+#topbar nav a:hover,#topbar nav a.cur{color:#38bdf8;border-color:#38bdf8}
+#topbar .gh{border:1px solid #1d5f8f;border-radius:99px;padding:8px 18px;color:#eaf3ff;text-decoration:none;font-size:14px;white-space:nowrap}
+.hm{position:relative;overflow:hidden;color:#eaf3ff;background:radial-gradient(ellipse at 74% 30%,#0b4a84 0,#07224a 32%,#040b18 72%)}
+.hm:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(#1d4f8a22 1px,transparent 1px),linear-gradient(90deg,#1d4f8a22 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hm-in{position:relative;max-width:1240px;margin:0 auto;padding:44px 32px 56px}
+.hm-top{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.bdg{display:inline-flex;align-items:center;gap:8px;border:1px solid #1d6fa8;border-radius:99px;padding:6px 16px;color:#7fd0ff;background:#0a2a4a88;font-size:14px;margin-bottom:22px}
+.hm h1{font:800 clamp(32px,4.4vw,56px)/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 20px;color:#fff;letter-spacing:0}
+.hm h1 em{font-style:normal;color:#38bdf8}
+.hm .sub{font-size:19px;color:#b9d0e8;max-width:56ch;margin:0 0 30px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:99px;font-weight:650;text-decoration:none;color:#eaf3ff;border:1px solid #1d6fa8;margin:0 10px 10px 0}
+.cta.p{background:linear-gradient(90deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff;box-shadow:0 6px 24px #0ea5e955}
+.hm-vis svg{width:100%;height:auto;display:block}
+.fcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 44px}
+.fc svg{flex:none;width:46px;height:46px}
+.fc{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid #17406a;border-radius:12px;background:#08193399}
+.fc b{display:block;font-size:18px;color:#fff;margin-bottom:4px}
+.fc span{font-size:14px;color:#9db7d3;line-height:1.45}
+.ov{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.ov .rule{width:56px;height:4px;background:#38bdf8;border-radius:2px;margin-bottom:16px}
+.ov h2{font:800 34px system-ui,sans-serif;color:#fff;margin:0 0 12px}
+.ov p{color:#c3d6ea;font-size:17px;margin:0 0 20px;max-width:52ch}
+.pipe{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.st{text-align:center;flex:1}
+.st i{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 10px;border-radius:50%;border:2px solid #1a8fd4;background:#06223f;box-shadow:0 0 22px #1a8fd466}
+.st b{display:block;color:#fff;font-size:16px}
+.st small{display:block;color:#8fb2d4;font-size:13px;margin-top:2px}
+.ar{color:#38bdf8;font-size:26px;margin-top:28px}
+@media(max-width:980px){.hm-top,.ov{grid-template-columns:1fr}.fcs{grid-template-columns:1fr 1fr}#topbar{flex-wrap:wrap;gap:12px;padding:12px 16px}#topbar nav{margin-left:0;gap:14px}.pipe{flex-wrap:wrap;justify-content:center}.ar{display:none}.hm-in{padding:28px 18px 40px}}
+@media(max-width:560px){.fcs{grid-template-columns:1fr}}
+
+.hm{isolation:isolate}
+.hm .bits{position:absolute;top:0;right:4%;width:52%;height:78%;display:flex;justify-content:space-between;font:15px/1.7 ui-monospace,Consolas,monospace;color:#38bdf8;opacity:.3;overflow:hidden;white-space:pre;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(#000 40%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(#000 40%,transparent);mask-composite:intersect}
+.hm .net{position:absolute;left:0;bottom:12%;width:300px;height:360px;opacity:.75;z-index:0;pointer-events:none}
+.hm .map{position:absolute;right:0;bottom:0;width:62%;height:340px;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#38bdf8 1.3px,transparent 1.7px);background-size:10px 10px;-webkit-mask-image:radial-gradient(ellipse 13% 24% at 17% 36%,#000 95%,transparent),radial-gradient(ellipse 7% 20% at 27% 74%,#000 95%,transparent),radial-gradient(ellipse 7% 13% at 49% 28%,#000 95%,transparent),radial-gradient(ellipse 9% 24% at 52% 62%,#000 95%,transparent),radial-gradient(ellipse 19% 25% at 73% 32%,#000 95%,transparent),radial-gradient(ellipse 6% 9% at 87% 76%,#000 95%,transparent);mask-image:radial-gradient(ellipse 13% 24% at 17% 36%,#000 95%,transparent),radial-gradient(ellipse 7% 20% at 27% 74%,#000 95%,transparent),radial-gradient(ellipse 7% 13% at 49% 28%,#000 95%,transparent),radial-gradient(ellipse 9% 24% at 52% 62%,#000 95%,transparent),radial-gradient(ellipse 19% 25% at 73% 32%,#000 95%,transparent),radial-gradient(ellipse 6% 9% at 87% 76%,#000 95%,transparent)}
+.hm .vig{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,#02060f 0,transparent 60%),linear-gradient(90deg,#02060f99,transparent 25%,transparent 75%,#02060f88)}
+.hm-in{z-index:1}
+@media(max-width:980px){.hm .bits{width:90%;opacity:.18}.hm .net{display:none}}
+/* ============================================================
+   C-SHIELD PROFESSIONAL VISUALIZATION THEME
+   ============================================================ */
+
+#scanVisualizations {
+  width: 100%;
+  margin: 35px 0;
+}
+
+.cs-viz-dashboard {
+  width: 100%;
+  color: #edf4ff;
+  font-family: inherit;
+}
+
+.cs-viz-dashboard-header {
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border: 1px solid #263750;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(77,216,232,.12), transparent 48%),
+    linear-gradient(135deg, #111c2e, #0c1627);
+}
+
+.cs-viz-eyebrow {
+  color: #4dd8e8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.cs-viz-main-title {
+  margin: 0;
+  color: #edf4ff;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 750;
+  letter-spacing: -.8px;
+}
+
+.cs-viz-main-subtitle {
+  max-width: 700px;
+  margin: 10px 0 0;
+  color: #91a4bd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* KPI */
+
+.cs-viz-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.cs-viz-metric {
+  position: relative;
+  overflow: hidden;
+  min-height: 110px;
+  padding: 22px;
+  border: 1px solid #263750;
+  border-radius: 15px;
+  background: #111c2e;
+}
+
+.cs-viz-metric::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--metric-color);
+}
+
+.cs-viz-metric-label {
+  display: block;
+  color: #91a4bd;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.cs-viz-metric-value {
+  display: block;
+  margin-top: 12px;
+  color: #edf4ff;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+/* Grid */
+
+.cs-viz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cs-viz-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 25px;
+  border: 1px solid #263750;
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, rgba(20,34,54,.98), rgba(12,22,39,.98));
+  box-shadow: 0 12px 32px rgba(0,0,0,.14);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.cs-viz-card:hover {
+  border-color: #42617f;
+  transform: translateY(-2px);
+}
+
+.cs-viz-card.cs-viz-large {
+  grid-column: 1 / -1;
+}
+
+.cs-viz-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.cs-viz-index {
+  display: flex;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(77,216,232,.25);
+  border-radius: 10px;
+  background: rgba(77,216,232,.08);
+  color: #4dd8e8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cs-viz-title {
+  margin: 0;
+  color: #edf4ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cs-viz-subtitle {
+  margin: 7px 0 0;
+  color: #91a4bd;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* SVG */
+
+.cs-viz-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cs-viz-card svg text {
+  font-family: inherit;
+}
+
+/* Prediction status */
+
+.cs-viz-status {
+  margin: 5px auto 0;
+  padding: 12px 16px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.cs-viz-danger {
+  color: #ff8293;
+  background: rgba(255,100,124,.10);
+  border: 1px solid rgba(255,100,124,.25);
+}
+
+.cs-viz-safe {
+  color: #52d6a0;
+  background: rgba(82,214,160,.09);
+  border: 1px solid rgba(82,214,160,.22);
+}
+
+.cs-viz-note {
+  margin-top: 15px;
+  text-align: center;
+  color: #91a4bd;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Legend */
+
+.cs-viz-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.cs-viz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aabbd0;
+  font-size: 11px;
+}
+
+.cs-viz-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+/* Empty state */
+
+.cs-viz-empty {
+  padding: 30px 10px;
+  color: #91a4bd;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Footer */
+
+.cs-viz-footer {
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 1px solid #263750;
+  color: #71869f;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+  letter-spacing: .3px;
+}
+
+/* Responsive */
+
+@media (min-width: 1400px) {
+  .cs-viz-dashboard {
+    max-width: 1500px;
+    margin-inline: auto;
+  }
+
+  .cs-viz-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 850px) {
+  .cs-viz-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-viz-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-viz-card.cs-viz-large {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-viz-dashboard-header {
+    padding: 20px;
+  }
+
+  .cs-viz-card {
+    padding: 17px;
+  }
+
+  .cs-viz-summary {
+    gap: 9px;
+  }
+
+  .cs-viz-metric {
+    padding: 15px;
+    min-height: 90px;
+  }
+
+  .cs-viz-metric-value {
+    font-size: 27px;
+  }
+
+  .cs-viz-title {
+    font-size: 15px;
+  }
+}
+/* ===== Professional scanner layout ===== */
+section.wide{max-width:1280px}
+#analyzer .chips{margin-bottom:22px}
+.scanner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.editor{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.editor-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ink);color:#b9c9db;font-size:13px}
+.editor-dots{display:flex;gap:6px}
+.editor-dots i{width:10px;height:10px;border-radius:50%;background:#3a4d66}
+.editor-title{font-family:ui-monospace,Consolas,monospace;color:#e6edf5}
+.editor-meta{margin-left:auto;font-variant-numeric:tabular-nums}
+.editor textarea{display:block;border:0;border-radius:0;min-height:430px;max-height:70vh;resize:vertical;padding:16px 18px;font-size:14.5px;line-height:1.6;tab-size:4;background:var(--card)}
+.editor textarea:focus{outline:2px solid var(--safe);outline-offset:-2px}
+.editor-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.editor-actions button{margin:0}
+.editor-actions .spacer{flex:1}
+button.primary{background:var(--safe);color:#04201d;padding:11px 26px;font-size:16px}
+button.primary:hover{filter:brightness(1.08)}
+button:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
+#out .card{margin-top:0}
+#out .f{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:12px 14px;margin:10px 0}
+#out .f.h{border-left-color:var(--risk)}
+#out .f b{display:block;margin-bottom:4px}
+#out .f code{display:block;margin:4px 0;padding:6px 8px;background:rgba(127,127,127,.12);border-radius:5px;font-size:13px;overflow-x:auto}
+#out .f div{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.scanner{grid-template-columns:1fr}}
+
+/* ===== Extra visualization styles ===== */
+.cs-viz-verdict{display:flex;flex-direction:column;gap:4px;padding:16px 20px;margin-bottom:20px;border-radius:14px;border:1px solid #263750;border-left-width:5px;background:#0f1a2c;color:#edf4ff}
+.cs-viz-verdict strong{font-size:18px}
+.cs-viz-verdict span{color:#b7c6da;font-size:14.5px}
+.cs-viz-verdict-danger{border-left-color:#ff647c}
+.cs-viz-verdict-warn{border-left-color:#f4d477}
+.cs-viz-verdict-safe{border-left-color:#52d6a0}
+.cs-viz-code{max-height:460px;overflow:auto;border:1px solid #263750;border-radius:12px;background:#0a1322;font-size:13.5px;line-height:1.7}
+.cs-viz-code-row{display:flex;align-items:baseline;gap:14px;padding:1px 14px 1px 0;border-left:4px solid transparent}
+.cs-viz-code-no{flex:0 0 46px;text-align:right;color:#5f7391;user-select:none;font-variant-numeric:tabular-nums}
+.cs-viz-code-text{flex:1;min-width:0;white-space:pre;color:#dbe6f5;background:none;padding:0}
+.cs-viz-code-tags{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;padding-left:10px}
+.cs-viz-tag{font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px;white-space:nowrap;color:#0b1220}
+.cs-viz-tag-high{background:#ff647c}.cs-viz-tag-medium{background:#ffad66}.cs-viz-tag-low{background:#4dd8e8}
+.cs-viz-hit-high{background:rgba(255,100,124,.13);border-left-color:#ff647c}
+.cs-viz-hit-medium{background:rgba(255,173,102,.12);border-left-color:#ffad66}
+.cs-viz-hit-low{background:rgba(77,216,232,.09);border-left-color:#4dd8e8}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee0ff"/><stop offset=".5" stop-color="#2d9cff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<linearGradient id="lgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a73"/><stop offset="1" stop-color="#061a38"/></linearGradient>
+<linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient>
+<symbol id="lg" viewBox="-3 -2 70 77">
+ <path d="M32 3 59 13v23c0 16-12 28-27 33C17 64 5 52 5 36V13Z" fill="#38bdf8" opacity=".28" transform="translate(0 1) scale(1)" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M32 3 59 13v23c0 16-12 28-27 33C17 64 5 52 5 36V13Z" fill="url(#lgf)" stroke="url(#lgs)" stroke-width="3.2" stroke-linejoin="round"/>
+ <path d="M32 10 52 17.500V36c0 12-9 21-20 25C21 57 12 48 12 36V17.500Z" fill="none" stroke="#9fe3ff" stroke-opacity=".45" stroke-width="1"/>
+ <path d="M17 24h8l4 4M47 24h-8l-4 4M17 46h7l3-3M47 46h-7" fill="none" stroke="#5cc8ff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/>
+ <circle cx="17" cy="24" r="1.7" fill="#7ee0ff"/><circle cx="47" cy="24" r="1.7" fill="#7ee0ff"/><circle cx="17" cy="46" r="1.7" fill="#7ee0ff"/><circle cx="47" cy="46" r="1.7" fill="#7ee0ff"/>
+ <path d="M25 34v-5a7 7 0 0 1 14 0v5" fill="none" stroke="url(#lgl)" stroke-width="3.6" stroke-linecap="round"/>
+ <rect x="22" y="33" width="20" height="17" rx="3.500" fill="url(#lgl)"/>
+ <circle cx="32" cy="40.500" r="2.800" fill="#0b3a7a"/><rect x="30.700" y="41" width="2.600" height="5.500" rx="1.200" fill="#0b3a7a"/>
+ <rect x="42" y="38.500" width="19" height="3.600" rx="1.800" fill="#ff6b57"/>
+</symbol></defs></svg>
+<header id="topbar">
+  <a class="bd" href="#home"><svg width="42" height="46" viewBox="0 0 70 77" aria-hidden="true"><use href="#lg"/></svg><span>C-SHIELD<small>Research Project</small></span></a>
+  <nav aria-label="Main"><a class="cur" href="#home">Home</a><a href="#rq">About</a><a href="#method">Methodology</a><a href="#results">Results</a><a href="#analyzer">Scanner</a><a href="#defense">Defense</a><a href="#paper">Paper</a></nav>
+  <a class="gh" href="https://github.com/Rabbyziljalal/Machine-Learning-Assisted-Detection-of-Buffer-Overflow-Vulnerabilities-in-C-C-Programs" target="_blank" rel="noopener">GitHub &#8599;</a>
+</header>
 <nav id="side" aria-label="Sections">
-  <p class="brand" style="display:flex;align-items:center;gap:10px"><svg width="26" height="29" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 4 58 14v22c0 16-12 28-26 33C18 64 6 52 6 36V14Z" fill="none" stroke="#2fc0b2" stroke-width="5" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="5" rx="2" fill="#2fc0b2"/><rect x="22" y="40" width="30" height="5" rx="2" fill="#f26a54"/></svg>C-SHIELD</p><p class="sub">Buffer overflow detection research</p>
+  <p class="brand" style="display:flex;align-items:center;gap:10px"><svg width="30" height="33" viewBox="0 0 70 77" aria-hidden="true"><use href="#lg"/></svg>C-SHIELD</p><p class="sub">Buffer overflow detection research</p>
   <a href="#home">Overview</a><a href="#rq">Research questions</a><a href="#data">Datasets</a>
   <a href="#method">Method</a><a href="#results">Results</a><a href="#transfer">Transfer</a>
   <a href="#codebert">CodeBERT</a><a href="#demo">Juliet demo</a><a href="#nb">Notebooks</a><a href="#analyzer">Code scanner</a><a href="#limits">Limitations</a><a href="#defense">Defense guide</a><a href="#paper">Paper</a>
 </nav>
 <main>
 
-<section id="home" class="hero">
-  <svg class="logo" viewBox="0 0 64 72" role="img" aria-label="C-SHIELD logo: a shield holding a data buffer, with one write overflowing it"><path d="M32 4 58 14v22c0 16-12 28-26 33C18 64 6 52 6 36V14Z" fill="var(--card)" stroke="var(--safe)" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="28" width="20" height="5" rx="2" fill="var(--safe)"/><rect x="20" y="38" width="30" height="5" rx="2" fill="var(--risk)"/><rect x="20" y="48" width="14" height="5" rx="2" fill="var(--safe)"/></svg>
-  <h1>C-SHIELD</h1>
-  <p class="tag">Buffer overflow detection with machine learning.</p>
-  <p class="thesis">Machine Learning-Assisted Detection of Buffer Overflow Vulnerabilities in C/C++ Programs. Undergraduate thesis.</p>
-  <ul class="chips"><li>CWE-119/120</li><li>C and C++</li><li>Juliet</li><li>Big-Vul</li><li>Draper VDISC</li><li>CodeBERT</li></ul>
-  <div class="buf" role="img" aria-label="Juliet testcase: 99 elements written into a 50-element buffer, 49 of them past the end"></div>
-  <div class="btns"><a class="btn p" href="#results">See the results</a><a class="btn" href="#analyzer">Try the scanner</a><a class="btn" href="#paper">Read the paper</a></div>
+<section id="home" class="hero hm">
+ <div class="bits" aria-hidden="true"></div><svg class="net" viewBox="0 0 300 360" aria-hidden="true"><g stroke="#38bdf8" stroke-width="1.3" fill="none" opacity=".7"><path d="M0 250 60 215 115 255 175 205 240 235"/><path d="M60 215 40 150 105 120 175 205"/><path d="M105 120 150 60 215 90 240 235"/><path d="M115 255 100 330 190 300 240 235"/><path d="M40 150 0 110"/><path d="M150 60 175 10"/><path d="M215 90 285 70"/><path d="M190 300 280 330"/></g><g fill="#38bdf8"><circle cx="60" cy="215" r="5"/><circle cx="115" cy="255" r="4"/><circle cx="175" cy="205" r="6"/><circle cx="240" cy="235" r="5"/><circle cx="40" cy="150" r="4"/><circle cx="105" cy="120" r="5"/><circle cx="150" cy="60" r="4"/><circle cx="215" cy="90" r="5"/><circle cx="100" cy="330" r="4"/><circle cx="190" cy="300" r="5"/><circle cx="0" cy="250" r="4"/><circle cx="285" cy="70" r="3"/><circle cx="280" cy="330" r="3"/></g><g fill="#38bdf8" opacity=".25"><circle cx="175" cy="205" r="13"/><circle cx="105" cy="120" r="11"/><circle cx="240" cy="235" r="11"/></g></svg><div class="map" aria-hidden="true"></div><div class="vig"></div>
+ <div class="hm-in">
+  <div class="hm-top">
+   <div>
+    <span class="bdg">&#127891; Undergraduate Thesis Project</span>
+    <h1>Machine Learning-Assisted Detection of <em>Buffer Overflow</em> Vulnerabilities in C/C++ Programs</h1>
+    <p class="sub">A leakage-controlled evaluation of lightweight code features, bounds-aware features and CodeBERT on three datasets, in both transfer directions.</p>
+    <a class="cta p" href="#rq">Explore Research &rarr;</a><a class="cta" href="#results">View Results</a>
+   </div>
+   <div class="hm-vis">
+    <svg viewBox="0 0 560 430" role="img" aria-label="Glowing shield with a lock beside a C code panel where gets(buffer) is highlighted as unsafe">
+     <defs>
+      <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#1d8fe0"/><stop offset="1" stop-color="#0b3a7a"/></linearGradient>
+      <linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter>
+     </defs>
+     <path d="M110 372 170 60h140l60 312Z" fill="url(#bm)" opacity=".55"/><ellipse cx="240" cy="372" rx="190" ry="38" fill="url(#gl)"/>
+     <ellipse cx="240" cy="372" rx="150" ry="26" fill="none" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+     <ellipse cx="240" cy="372" rx="110" ry="18" fill="none" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2"/>
+     <ellipse cx="240" cy="200" rx="215" ry="62" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="2" transform="rotate(-12 240 200)"/>
+     <ellipse cx="240" cy="205" rx="180" ry="48" fill="none" stroke="#7dd3fc" stroke-opacity=".3" stroke-width="2" transform="rotate(10 240 205)"/>
+     <path d="M240 40 360 82v110c0 80-52 134-120 160-68-26-120-80-120-160V82Z" fill="#38bdf8" opacity=".5" filter="url(#bl)"/>
+     <path d="M240 40 360 82v110c0 80-52 134-120 160-68-26-120-80-120-160V82Z" fill="url(#sh)" fill-opacity=".38" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M240 62 342 96v96c0 68-44 114-102 136-58-22-102-68-102-136V96Z" fill="none" stroke="#bfe8ff" stroke-opacity=".5" stroke-width="1.5"/>
+     <path d="M240 62V328M138 96 240 150 342 96M138 192 240 150 342 192M138 192 240 328 342 192" fill="none" stroke="#bfe8ff" stroke-opacity=".22" stroke-width="1"/><g fill="#bfe8ff"><circle cx="138" cy="96" r="2.500"/><circle cx="342" cy="96" r="2.500"/><circle cx="240" cy="150" r="2.500"/><circle cx="138" cy="192" r="2.500"/><circle cx="342" cy="192" r="2.500"/></g><g fill="#7dd3fc"><circle cx="60" cy="150" r="2.500" opacity=".8"/><circle cx="430" cy="300" r="2" opacity=".7"/><circle cx="90" cy="300" r="2" opacity=".6"/><circle cx="470" cy="190" r="2.500" opacity=".8"/><circle cx="330" cy="30" r="2" opacity=".7"/><circle cx="170" cy="40" r="2" opacity=".6"/><circle cx="400" cy="380" r="2" opacity=".6"/></g><rect x="198" y="170" width="84" height="66" rx="10" fill="#e6f6ff"/>
+     <path d="M214 170v-22a26 26 0 0 1 52 0v22" fill="none" stroke="#e6f6ff" stroke-width="12" stroke-linecap="round"/>
+     <circle cx="240" cy="198" r="8" fill="#0b3a7a"/><rect x="236" y="200" width="8" height="22" rx="3" fill="#0b3a7a"/>
+     <g transform="translate(372 70) skewY(-8)">
+      <rect width="178" height="138" rx="8" fill="#06182f" fill-opacity=".92" stroke="#1d6fa8"/>
+      <g font-family="ui-monospace,Consolas,monospace" font-size="14">
+       <text x="12" y="28" fill="#7dd3fc">#include &lt;stdio.h&gt;</text>
+       <text x="12" y="56" fill="#c4b5fd">void <tspan fill="#38bdf8">vulnerable</tspan>() {</text>
+       <text x="26" y="80" fill="#e2e8f0">char buffer[8];</text>
+       <rect x="20" y="88" width="146" height="22" fill="#f26a54" fill-opacity=".22"/>
+       <text x="26" y="104" fill="#ff7b6a">gets(buffer);</text>
+       <text x="12" y="128" fill="#e2e8f0">}</text>
+      </g>
+     </g>
+    </svg>
+   </div>
+  </div>
+  <div class="fcs">
+   <div class="fc"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11Z"/><path d="m17 24 5 5 9-10"/></svg><div><b>Security Focus</b><span>Buffer overflow weaknesses, CWE-119 and CWE-120</span></div></div>
+   <div class="fc"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/><path d="M19 29v-9l5 6 5-6v9"/></svg><div><b>Machine Learning</b><span>Four classical models plus a fine-tuned CodeBERT</span></div></div>
+   <div class="fc"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3.3 6.3 6 14 6s14-2.7 14-6V12M10 24v12c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></svg><div><b>Cross-Dataset Study</b><span>Juliet, Big-Vul and Draper, both transfer directions</span></div></div>
+   <div class="fc"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40V28M18 40V20M28 40V26M38 40V12"/><path d="m8 18 10-6 8 5 12-9"/></svg><div><b>Honest Evaluation</b><span>Grouped splits, validation thresholds, clustered intervals</span></div></div>
+  </div>
+  <div class="ov">
+   <div>
+    <div class="rule"></div><h2>Research Overview</h2>
+    <p>This thesis asks how far lightweight, interpretable features go for detecting buffer overflows in C and C++ functions, and why detectors lose performance outside their training data.</p>
+    <a class="cta" href="#method">Learn More &rarr;</a>
+   </div>
+   <div class="pipe">
+    <div class="st"><i><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16-8 8 8 8M30 16l8 8-8 8M26 12l-4 24"/></svg></i><b>Data Collection</b><small>Juliet, Big-Vul, Draper</small></div><span class="ar">&rarr;</span>
+    <div class="st"><i><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></i><b>Feature Engineering</b><small>25 features, BoundsFeat</small></div><span class="ar">&rarr;</span>
+    <div class="st"><i><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="4"/><circle cx="10" cy="14" r="3"/><circle cx="38" cy="14" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="38" cy="34" r="3"/><path d="m13 16 8 6M35 16l-8 6M13 32l8-6M35 32l-8-6"/></svg></i><b>Model Training</b><small>LR, RF, ET, XGBoost, CodeBERT</small></div><span class="ar">&rarr;</span>
+    <div class="st"><i><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11Z"/><path d="m17 24 5 5 9-10"/></svg></i><b>Vulnerability Detection</b><small>CWE-119/120 screening</small></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="rq"><h2>Research questions</h2>
@@ -166,23 +638,27 @@ main{padding:0 18px 60px}
   <div class="card warn"><p class="note" style="margin:0">Only the outputs saved inside each notebook are shown. Nothing is trained or run here. For the scanner, commit a model.json to the repository and load it with one click.</p></div>
 </section>
 
-<section id="analyzer"><h2>Code scanner</h2>
-  <div class="card warn"><p style="margin:0"><b>Built-in trained model.</b> The page ships with the paper&rsquo;s Big-Vul logistic regression (25 features, threshold 0.4664). You can replace it with another model.json below. Everything runs in your browser and nothing is uploaded.</p></div>
-  <div class="card"><h3>Model lab</h3>
-  <p class="note">Export these files from your Kaggle notebook, then add them here. Scores then come from your trained model, not from this page.</p>
-  <label class="fl">model.json (scaler, coefficients, threshold) <input type="file" id="fm" accept=".json"></label>
-  <label class="fl">Dataset CSV: a <code>label</code> column plus the feature columns, or a <code>code</code> column <input type="file" id="fd" accept=".csv"></label>
-  <label class="fl">Kaggle notebook (.ipynb), to view its code <input type="file" id="fn" accept=".ipynb"></label>
-  <button id="run" type="button">Evaluate dataset</button>
-  <div id="lab" aria-live="polite">Built-in model loaded: Big-Vul, 25 features, threshold 0.4664. Add a dataset CSV to evaluate it.</div></div>
-  <textarea id="src" spellcheck="false" aria-label="C or C++ source code">void copy(char *in) {
+<section id="analyzer" class="wide"><h2>Code scanner</h2>
+  <p class="lead">Paste a C or C++ function. The Big-Vul logistic regression scores it, and rule-based checks mark risky lines. Everything runs in your browser and nothing is uploaded.</p>
+  <ul class="chips"><li>Model: Big-Vul logistic regression</li><li>25 features</li><li>Threshold 0.4664</li><li>Runs offline in your browser</li></ul>
+  <div class="scanner">
+    <div class="editor">
+      <div class="editor-bar"><span class="editor-dots"><i></i><i></i><i></i></span><span class="editor-title">source.c</span><span class="editor-meta" id="srcMeta">0 lines</span></div>
+      <textarea id="src" spellcheck="false" aria-label="C or C++ source code">void copy(char *in) {
     char buf[50];
     strcpy(buf, in);
     for (int i = 0; i <= 50; i++) buf[i] = in[i];
     memcpy(buf, in, strlen(in));
 }</textarea>
-  <button id="scan">Scan code</button><button class="g" id="clear">Clear</button>
-  <div id="out" aria-live="polite"></div>
+      <div class="editor-actions">
+        <button id="scan" class="primary" type="button">Scan code</button><button class="g" id="clear" type="button">Clear</button>
+        <span class="spacer"></span>
+        <button class="g" id="sampleBad" type="button">Vulnerable example</button><button class="g" id="sampleGood" type="button">Safer example</button>
+      </div>
+    </div>
+    <div id="out" aria-live="polite"></div>
+  </div>
+  <div id="scanVisualizations"></div>
 </section>
 
 <section id="limits"><h2>Limitations</h2>
@@ -225,9 +701,11 @@ main{padding:0 18px 60px}
 <footer>C-SHIELD research platform. All figures are taken from the final paper.</footer>
 </main>
 
+<script src="assets/js/cshield-visualizations.js"></script>
 <script>
 // Hero buffer: 50 cells inside, 49 overflow
-(function(){var b=document.querySelector('.buf'),h='';for(var i=0;i<99;i++)h+='<i'+(i>=50?' class="o"':'')+'></i>';b.innerHTML=h;})();
+(function(){var el=document.querySelector('#home .bits');if(!el)return;var seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}for(var c=0;c<16;c++){var d=document.createElement('div'),t=[];for(var i=0;i<26;i++)t.push(r()>.5?'1':'0');d.textContent=t.join('\n');d.style.opacity=(.35+r()*.65).toFixed(2);el.appendChild(d)}})();
+(function(){var b=document.querySelector('#home .buf'),h='';if(!b)return;for(var i=0;i<99;i++)h+='<i'+(i>=50?' class="o"':'')+'></i>';b.innerHTML=h;})();
 </script>
 <script>
 // Bar charts (data from the paper)
@@ -253,6 +731,7 @@ var S='';
 function route(){
   var h=location.hash.replace('#','');S=document.getElementById(h)&&document.getElementById(h).tagName==='SECTION'?h:'home';
   document.querySelectorAll('main>section').forEach(function(x){x.style.display=(S&&x.id!==S)?'none':''});
+  document.body.classList.toggle('homeview',S==='home');
   var ft=document.querySelector('footer');if(ft)ft.style.display=S?'none':'';
   if(S){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+S)});window.scrollTo(0,0)}else spy();
 }
@@ -305,10 +784,17 @@ function score(f){
   var z=MODEL.intercept,parts=[];
   MODEL.features.forEach(function(n,i){var x=+f[n]||0,v=(x-MODEL.mean[i])/(MODEL.scale[i]||1),w=MODEL.coef[i]*v;z+=w;parts.push([n,w])});
   parts.sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});
-  var p=sig(z);return{p:p,flag:p>=MODEL.threshold,top:parts.slice(0,3)};
+  var p = sig(z);
+
+  return {
+    p: p,
+    flag: p >= MODEL.threshold,
+    top: parts.slice(0, 3),
+    contributions: parts
+  };
 }
 function readFile(file,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsText(file)}
-function labmsg(t){var d=document.getElementById('lab');d.textContent=t}
+
 function parseCSV(t){
   var rows=[],row=[],q=false,v='',i,ch;
   for(i=0;i<t.length;i++){ch=t[i];
@@ -317,62 +803,151 @@ function parseCSV(t){
     else if(ch==='\n'){row.push(v);rows.push(row);row=[];v=''}else if(ch!=='\r')v+=ch}
   if(v||row.length){row.push(v);rows.push(row)}return rows;
 }
-document.getElementById('fm').onchange=function(e){
-  readFile(e.target.files[0],function(t){try{var m=JSON.parse(t);
-    ['features','mean','scale','coef','intercept','threshold'].forEach(function(k){if(!(k in m))throw new Error('missing “'+k+'”')});
-    MODEL=m;labmsg('Model loaded: '+m.features.length+' features, threshold '+m.threshold+'.');scan()}catch(x){MODEL=null;labmsg('model.json is not valid: '+x.message)}});
-};
-document.getElementById('fd').onchange=function(e){
-  readFile(e.target.files[0],function(t){ROWS=parseCSV(t);labmsg('Dataset loaded: '+(ROWS.length-1)+' rows. Press Evaluate dataset.')});
-};
-document.getElementById('fn').onchange=function(e){
-  readFile(e.target.files[0],function(t){try{var nb=JSON.parse(t),n=0,out=[];
-    (nb.cells||[]).forEach(function(c){if(c.cell_type==='code'){n++;out.push('# cell '+n+'\n'+(Array.isArray(c.source)?c.source.join(''):c.source))}});
-    NB=out.join('\n\n');var d=document.getElementById('lab');d.innerHTML='';
-    var det=document.createElement('details'),su=document.createElement('summary'),pre=document.createElement('pre');
-    su.textContent='Notebook loaded: '+n+' code cells (click to view)';pre.textContent=NB;pre.style.overflow='auto';pre.style.maxHeight='320px';
-    det.appendChild(su);det.appendChild(pre);d.appendChild(det)}catch(x){labmsg('Notebook could not be read: '+x.message)}});
-};
-document.getElementById('run').onclick=function(){
-  if(!MODEL)return labmsg('Add model.json first.');
-  if(!ROWS||ROWS.length<2)return labmsg('Add a dataset CSV first.');
-  var h=ROWS[0].map(function(x){return x.trim()}),li=h.indexOf('label'),ci=h.indexOf('code');
-  if(li<0)return labmsg('The CSV needs a “label” column (1 = vulnerable, 0 = not).');
-  var haveF=MODEL.features.every(function(n){return h.indexOf(n)>=0});
-  if(!haveF&&ci<0)return labmsg('The CSV needs either all feature columns or a “code” column.');
-  var sc=[],tp=0,fp=0,fn=0,tn=0,P=0,i;
-  for(i=1;i<ROWS.length;i++){var r=ROWS[i];if(r.length<h.length)continue;
-    var f={};if(haveF)MODEL.features.forEach(function(n){f[n]=r[h.indexOf(n)]});else f=extract(r[ci]);
-    var y=+r[li]===1,s=score(f);sc.push([s.p,y]);if(y)P++;
-    if(s.flag&&y)tp++;else if(s.flag)fp++;else if(y)fn++;else tn++}
-  sc.sort(function(a,b){return b[0]-a[0]});var hit=0,ap=0;
-  sc.forEach(function(x,k){if(x[1]){hit++;ap+=hit/(k+1)}});ap=P?ap/P:0;
-  var pr=tp+fp?tp/(tp+fp):0,rc=tp+fn?tp/(tp+fn):0,f1=pr+rc?2*pr*rc/(pr+rc):0;
-  var d=document.getElementById('lab');d.innerHTML='';
-  var t=document.createElement('table');
-  [['Features from',haveF?'CSV columns (exact)':'JavaScript port of extract_code_features_v3'],['Rows',sc.length+' ('+P+' vulnerable)'],['Threshold',MODEL.threshold],['Precision',pr.toFixed(4)],['Recall',rc.toFixed(4)],['F1',f1.toFixed(4)],['Average precision',ap.toFixed(4)],['TP / FP / FN / TN',tp+' / '+fp+' / '+fn+' / '+tn]].forEach(function(x){
-    var tr=t.insertRow();tr.insertCell().textContent=x[0];tr.insertCell().textContent=x[1]});
-  d.appendChild(t);
-};
 
-// Rule-based scanner
-var RULES=[
- [/\bgets\s*\(/,'h','gets()','Cannot limit input length. Use fgets with a size.'],
- [/\b(strcpy|wcscpy|stpcpy)\s*\(/,'h','Unbounded copy','Use strncpy, strlcpy or snprintf with sizeof(destination).'],
- [/\b(strcat|wcscat)\s*\(/,'h','Unbounded concatenation','Use strncat with the remaining capacity.'],
- [/\b(sprintf|vsprintf)\s*\(/,'h','Unbounded format','Use snprintf with sizeof(destination).'],
- [/\bscanf\s*\([^)]*%s/,'h','scanf %s without width','Add a field width, for example %49s.'],
- [/\b(memcpy|memmove|strncpy|strncat)\s*\([^;]*,[^;]*,\s*(?!sizeof)[^;]*\)/,'m','Copy with a computed length','Check the length against the destination capacity before copying.'],
- [/for\s*\([^;]*;[^;]*<=[^;]*;[^)]*\)[^;{]*\[/,'m','Loop bound uses <=','A <= bound on an array write is a classic off-by-one.']
-];
+// Rule-based scanner v2: comment/string aware, tracks array sizes
+function maskCode(code, keepStrings) {
+  var out = '', i = 0, n = code.length;
+  while (i < n) {
+    var c = code[i], d = code[i + 1];
+    if (c === '/' && d === '/') {
+      while (i < n && code[i] !== '\n') { out += ' '; i++; }
+    } else if (c === '/' && d === '*') {
+      out += '  '; i += 2;
+      while (i < n && !(code[i] === '*' && code[i + 1] === '/')) { out += code[i] === '\n' ? '\n' : ' '; i++; }
+      if (i < n) { out += '  '; i += 2; }
+    } else if (c === '"' || c === "'") {
+      out += c; i++;
+      while (i < n && code[i] !== c && code[i] !== '\n') {
+        if (code[i] === '\\' && i + 1 < n && code[i + 1] !== '\n') {
+          out += keepStrings ? code[i] + code[i + 1] : '  '; i += 2;
+        } else { out += keepStrings ? code[i] : ' '; i++; }
+      }
+      if (i < n && code[i] === c) { out += c; i++; }
+    } else { out += c; i++; }
+  }
+  return out;
+}
+
+var TYPE_BYTES = { char: 1, bool: 1, uint8_t: 1, int8_t: 1, short: 2, uint16_t: 2, int16_t: 2, int: 4, float: 4, uint32_t: 4, int32_t: 4, unsigned: 4, long: 8, double: 8, size_t: 8, uint64_t: 8, int64_t: 8 };
+
+function matchClose(text, open, o, c) {
+  var depth = 0;
+  for (var i = open; i < text.length; i++) {
+    if (text[i] === o) depth++;
+    else if (text[i] === c) { depth--; if (depth === 0) return i; }
+  }
+  return -1;
+}
+
+function splitArgs(text) {
+  var args = [], cur = '', depth = 0;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (ch === '(' || ch === '[' || ch === '{') depth++;
+    else if (ch === ')' || ch === ']' || ch === '}') depth--;
+    if (ch === ',' && depth === 0) { args.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim() || args.length) args.push(cur.trim());
+  return args;
+}
+
+function scanRules(code) {
+  code = String(code);
+  var clean = maskCode(code, false), keep = maskCode(code, true);
+  var orig = code.split(/\r\n|\r|\n/), found = [], seen = {}, m, re;
+  function lineAt(idx) { return clean.slice(0, idx).split('\n').length; }
+  function add(idx, sev, title, advice) {
+    var n = lineAt(idx), key = n + '|' + title;
+    if (seen[key]) return; seen[key] = 1;
+    found.push({ n: n, s: sev, t: title, a: advice, c: (orig[n - 1] || '').trim() });
+  }
+  var ARR = {}, decl = [];
+  re = /\b(char|bool|uint8_t|int8_t|short|uint16_t|int16_t|int|float|uint32_t|int32_t|unsigned|long|double|size_t|uint64_t|int64_t)\s+\**\s*(\w+)\s*\[\s*(\d+)\s*\]/g;
+  while ((m = re.exec(clean))) {
+    ARR[m[2]] = { n: +m[3], b: +m[3] * TYPE_BYTES[m[1]], ch: m[1] === 'char' };
+    decl.push([m.index, m.index + m[0].length]);
+  }
+  function inDecl(i) { return decl.some(function (d) { return i >= d[0] && i < d[1]; }); }
+  re = /\bgets\s*\(/g;
+  while ((m = re.exec(clean))) add(m.index, 'h', 'gets()', 'Cannot limit input length. Use fgets with a size.');
+  re = /\b(strcpy|wcscpy|stpcpy)\s*\(/g;
+  while ((m = re.exec(clean))) add(m.index, 'h', 'Unbounded copy', 'Use strncpy, strlcpy or snprintf with sizeof(destination).');
+  re = /\b(strcat|wcscat)\s*\(/g;
+  while ((m = re.exec(clean))) add(m.index, 'h', 'Unbounded concatenation', 'Use strncat with the remaining capacity.');
+  re = /\b(sprintf|vsprintf)\s*\(/g;
+  while ((m = re.exec(clean))) add(m.index, 'h', 'Unbounded format', 'Use snprintf with sizeof(destination).');
+  re = /\b[fs]?scanf\s*\([^;]*%(?:s|\[)/g;
+  while ((m = re.exec(keep))) add(m.index, 'h', 'scanf %s without width', 'Add a field width, for example %49s.');
+  re = /\b(?:std::)?cin\s*>>\s*(\w+)/g;
+  while ((m = re.exec(clean))) if (ARR[m[1]] && ARR[m[1]].ch) add(m.index, 'h', 'cin >> into char array', 'Use std::string, or std::setw(sizeof(buf)) before the read.');
+  re = /\b(\w+)\s*\[\s*(\d+)\s*\]/g;
+  while ((m = re.exec(clean))) {
+    if (inDecl(m.index) || !ARR[m[1]]) continue;
+    if (+m[2] >= ARR[m[1]].n) add(m.index, 'h', 'Index past end of ' + m[1] + '[' + ARR[m[1]].n + ']', 'Valid indexes are 0 to ' + (ARR[m[1]].n - 1) + '.');
+  }
+  var CALLS = {
+    memcpy: [0, 2], memmove: [0, 2], memset: [0, 2], strncpy: [0, 2], strncat: [0, 2],
+    read: [1, 2], recv: [1, 2], recvfrom: [1, 2], fgets: [0, 1], snprintf: [0, 1]
+  };
+  re = /\b(memcpy|memmove|memset|strncpy|strncat|read|recv|recvfrom|fgets|snprintf)\s*\(/g;
+  while ((m = re.exec(clean))) {
+    var open = m.index + m[0].length - 1, close = matchClose(clean, open, '(', ')');
+    if (close < 0) continue;
+    var args = splitArgs(clean.slice(open + 1, close)), spec = CALLS[m[1]];
+    var dest = (args[spec[0]] || '').replace(/^&/, '').trim(), size = (args[spec[1]] || '').trim();
+    var dm = /^(\w+)$/.exec(dest);
+    if (/^\d+$/.test(size)) {
+      if (dm && ARR[dm[1]] && +size > ARR[dm[1]].b)
+        add(m.index, 'h', m[1] + ' size ' + size + ' exceeds ' + dm[1] + '[' + ARR[dm[1]].n + ']', 'The destination holds ' + ARR[dm[1]].b + ' bytes. Use sizeof(' + dm[1] + ').');
+    } else if (/^(memcpy|memmove|strncpy|strncat)$/.test(m[1]) && size && !/sizeof/.test(size)) {
+      add(m.index, 'm', 'Copy with a computed length', 'Check the length against the destination capacity before copying.');
+    }
+  }
+  function bodyAfter(headClose) {
+    var j = headClose + 1;
+    while (j < clean.length && /\s/.test(clean[j])) j++;
+    if (clean[j] === '{') { var e = matchClose(clean, j, '{', '}'); return [j, e < 0 ? clean.length : e]; }
+    var semi = clean.indexOf(';', j); return [j, semi < 0 ? clean.length : semi];
+  }
+  re = /\b(for|while)\s*\(/g;
+  while ((m = re.exec(clean))) {
+    var o2 = m.index + m[0].length - 1, c2 = matchClose(clean, o2, '(', ')');
+    if (c2 < 0) continue;
+    var head = clean.slice(o2 + 1, c2), body = bodyAfter(c2), text = clean.slice(body[0], body[1] + 1);
+    var cond = m[1] === 'for' ? (head.split(';')[1] || '') : head;
+    var cm = /^\s*(\w+)\s*(<=|<)\s*(\d+)\s*(?:$|&&|\|\|)/.exec(cond);
+    if (!cm) {
+      var sm = /^\s*(\w+)\s*(<=|<)\s*sizeof\s*\(\s*(\w+)\s*\)\s*(?:$|&&|\|\|)/.exec(cond);
+      if (sm && ARR[sm[3]]) cm = [sm[0], sm[1], sm[2], String(ARR[sm[3]].b)];
+    }
+    var wr = /\b(\w+)\s*\[\s*(\w+)\s*\]\s*(?:[-+*\/%|&^]|<<|>>)?=(?!=)/g, w;
+    while ((w = wr.exec(text))) {
+      var a = ARR[w[1]]; if (!a || /^\d+$/.test(w[2])) continue;
+      var at = body[0] + w.index;
+      if (cm && cm[1] === w[2]) {
+        var maxIdx = cm[2] === '<=' ? +cm[3] : +cm[3] - 1;
+        if (maxIdx >= a.n) { add(at, 'h', 'Loop writes past end of ' + w[1] + '[' + a.n + ']', 'The loop reaches index ' + maxIdx + ' but the last valid index is ' + (a.n - 1) + '.'); continue; }
+      }
+      if (!/sizeof/.test(head) && head.indexOf(String(a.n)) < 0 && !(cm && cm[1] === w[2]))
+        add(at, 'm', 'Loop write not bounded by ' + w[1] + '[' + a.n + ']', 'Tie the loop bound to sizeof(' + w[1] + ') or its length.');
+    }
+  }
+  found.sort(function (x, y) { return x.n - y.n; });
+  return found;
+}
+
 function scan(){
-  var lines=document.getElementById('src').value.split('\n'),out=document.getElementById('out'),found=[];
-  lines.forEach(function(l,i){RULES.forEach(function(r){if(r[0].test(l))found.push({n:i+1,s:r[1],t:r[2],a:r[3],c:l.trim()})})});
+  var out=document.getElementById('out'),found=scanRules(document.getElementById('src').value);
   out.innerHTML='';
   var code=document.getElementById('src').value;
   var nonC=notC(code);
+  var modelResult=null,modelFeatures=[],modelStats=[];
   if(nonC){var w=document.createElement('div');w.className='card warn';w.textContent='This does not look like C or C++ ('+nonC+'). The model was trained on C and C++ functions only, so no model score is shown. Paste a C or C++ function.';out.appendChild(w)}
-  else if(MODEL){var r=score(extract(code)),m=document.createElement('div');m.className='card';
+  else if(MODEL){var fv=extract(code),r=score(fv);
+    modelResult=r;
+    modelFeatures=r.contributions.map(function(c){return{name:c[0],contribution:c[1]}});
+    modelStats=MODEL.features.map(function(n,i){var v=+fv[n]||0;return{name:n,value:v,mean:MODEL.mean[i],z:(v-MODEL.mean[i])/(MODEL.scale[i]||1)}});
+    var m=document.createElement('div');m.className='card';
     m.textContent='Model score '+r.p.toFixed(4)+' (flag threshold '+MODEL.threshold.toFixed(4)+'): '+(r.flag?'flagged as possibly vulnerable.':'not flagged.')+' Strongest features: '+r.top.map(function(x){return x[0]+(x[1]>0?' (+)':' (-)')}).join(', ')+'. The score is not a calibrated probability, and about four in five functions flagged on Big-Vul were false alarms, so treat a flag as a reason to review the code. Features come from a JavaScript port of extract_code_features_v3 from the notebook.';
     out.appendChild(m)}
   var p=document.createElement('p');p.style.marginTop='14px';
@@ -385,10 +960,34 @@ function scan(){
     var a=document.createElement('div');a.textContent=f.a;
     d.appendChild(b);d.appendChild(c);d.appendChild(a);out.appendChild(d);
   });
+
+  CShieldVisualizations.render({
+    model: modelResult ? {
+      score: modelResult.p,
+      threshold: MODEL.threshold,
+      intercept: MODEL.intercept,
+      features: modelFeatures,
+      stats: modelStats
+    } : null,
+    code: code,
+    findings: found,
+    totalLines: Math.max(code.split(/\r\n|\r|\n/).length, 1)
+  }, document.getElementById("scanVisualizations"));
 }
 document.getElementById('scan').onclick=scan;
-document.getElementById('clear').onclick=function(){document.getElementById('src').value='';document.getElementById('out').innerHTML=''};
+document.getElementById('clear').onclick=function(){document.getElementById('src').value='';document.getElementById('out').innerHTML='';document.getElementById("scanVisualizations").innerHTML = "";};
 scan();
+
+(function(){
+  var src=document.getElementById('src'),meta=document.getElementById('srcMeta');
+  function upd(){var n=src.value?src.value.split(/\r\n|\r|\n/).length:0;meta.textContent=n+(n===1?' line':' lines')+' · '+src.value.length+' characters'}
+  src.addEventListener('input',upd);upd();
+  var BAD='void copy(char *in) {\n    char buf[50];\n    strcpy(buf, in);\n    for (int i = 0; i <= 50; i++) buf[i] = in[i];\n    memcpy(buf, in, strlen(in));\n}';
+  var GOOD='void copy(const char *in) {\n    char buf[50];\n    snprintf(buf, sizeof(buf), "%s", in);\n    for (int i = 0; i < 50 && in[i]; i++) buf[i] = in[i];\n}';
+  document.getElementById('sampleBad').onclick=function(){src.value=BAD;upd();scan()};
+  document.getElementById('sampleGood').onclick=function(){src.value=GOOD;upd();scan()};
+  document.getElementById('clear').addEventListener('click',upd);
+})();
 
 // Juliet shortcut demo
 var wr=document.getElementById('wr');
@@ -413,7 +1012,7 @@ wr.oninput=demo;demo();
   function box(txt,max){var r=document.createElement('pre');r.textContent=txt;r.style.cssText='overflow:auto;max-height:'+max+'px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:6px;font-size:13px';return r}
   function applyModel(m){
     ['features','mean','scale','coef','intercept','threshold'].forEach(function(k){if(!(k in m))throw new Error('missing “'+k+'”')});
-    MODEL=m;document.getElementById('lab').textContent='Model loaded from GitHub: '+m.features.length+' features, threshold '+m.threshold+'.';scan();
+    MODEL=m;scan();
   }
   function render(nb,path){
     out.innerHTML='';var h=document.createElement('h3');h.textContent=path;out.appendChild(h);

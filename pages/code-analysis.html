@@ -79,6 +79,7 @@
               <button class="btn btn-sm btn-outline" onclick="exportTXT()">Export TXT Report</button>
               <button class="btn btn-sm btn-outline" onclick="exportJSON()">Export JSON Report</button>
             </div>
+            <div id="scanCharts" style="margin-top:var(--space-lg);"></div>
           </div>
           <div class="alert alert-warning" style="margin-top: var(--space-lg);">
             <strong>IMPORTANT DISCLAIMER:</strong> Pattern-based screening is not proof of a vulnerability or proof of safety. It does not replace a compiler, static analyzer, human code review, or trained ML model. No source code is uploaded to any external service.
@@ -93,12 +94,14 @@
   <script src="../assets/js/navigation.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/code-analyzer.js"></script>
+  <script src="../assets/js/scan-charts.js"></script>
   <script>
     const codeInput = document.getElementById('codeInput');
     const analysisResult = document.getElementById('analysisResult');
     const findingsSummary = document.getElementById('findingsSummary');
     const findingsList = document.getElementById('findingsList');
-    function clearCode() { codeInput.value = ''; analysisResult.style.display = 'none'; }
+    const scanCharts = document.getElementById('scanCharts');
+    function clearCode() { codeInput.value = ''; analysisResult.style.display = 'none'; scanCharts.innerHTML = ''; }
     function runAnalysis() {
       const code = codeInput.value;
       if (!code.trim()) { CShieldUtils.showAlert(document.querySelector('.code-analyzer-card'), 'Please enter some C/C++ code to analyze.', 'warning'); return; }
@@ -116,6 +119,7 @@
           <div style="font-size:var(--text-xs);color:var(--text-muted);margin-top:4px;">${CShieldUtils.escapeHtml(f.recommendation)}</div>
         </div>
       `).join('');
+      renderScanCharts(adapterScanResults(results, code), scanCharts);
       analysisResult.style.display = 'block';
     }
     function exportTXT() {
