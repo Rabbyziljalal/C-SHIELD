@@ -229,17 +229,23 @@ body.homeview #home{max-width:none;margin:0;padding:0;min-height:0}
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .cs-viz-card {
+  width: 100%;
   min-width: 0;
+  height: 100%;
+  min-height: 340px;
   overflow: hidden;
+  margin: 0;
   padding: 25px;
   border: 1px solid #263750;
   border-radius: 17px;
   background:
     linear-gradient(145deg, rgba(20,34,54,.98), rgba(12,22,39,.98));
   box-shadow: 0 12px 32px rgba(0,0,0,.14);
+  box-sizing: border-box;
   transition: border-color .2s ease, transform .2s ease;
 }
 
@@ -249,7 +255,7 @@ body.homeview #home{max-width:none;margin:0;padding:0;min-height:0}
 }
 
 .cs-viz-card.cs-viz-large {
-  grid-column: 1 / -1;
+  padding: 30px;
 }
 
 .cs-viz-heading {
@@ -403,9 +409,6 @@ body.homeview #home{max-width:none;margin:0;padding:0;min-height:0}
     grid-template-columns: 1fr;
   }
 
-  .cs-viz-card.cs-viz-large {
-    grid-column: auto;
-  }
 }
 
 @media (max-width: 520px) {
@@ -477,6 +480,77 @@ button:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
 .cs-viz-hit-high{background:rgba(255,100,124,.13);border-left-color:#ff647c}
 .cs-viz-hit-medium{background:rgba(255,173,102,.12);border-left-color:#ffad66}
 .cs-viz-hit-low{background:rgba(77,216,232,.09);border-left-color:#4dd8e8}
+/* ===== Results explorer ===== */
+.rt-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 22px}
+.rt-tabs button{background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 16px;font-size:15px;font-weight:600;margin:0 0 -1px;cursor:pointer}
+.rt-tabs button:hover{color:var(--text)}
+.rt-tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--safe)}
+.rt-panel[hidden]{display:none}
+.rt-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;min-width:0}
+.rt-card h3,.rt-head h3{margin:0 0 4px;font-size:17px}
+.rt-card h4{margin:0 0 8px;font-size:15px}
+.rt-cap{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.5}
+.rt-note{margin:10px 0 18px;color:var(--mute);font-size:14px;line-height:1.55}
+.rt-note.rt-warn{border-left:3px solid var(--amber);padding-left:12px}
+.rt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px}
+.rt-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.rt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.rt-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
+.rt-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rt-kpi b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.rt-kpi span{display:block;margin-top:4px;color:var(--mute);font-size:13px;line-height:1.4}
+.rt-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rt-seg button{background:transparent;color:var(--mute);border:0;border-radius:0;padding:7px 14px;font-size:13.5px;margin:0;cursor:pointer}
+.rt-seg button+button{border-left:1px solid var(--line)}
+.rt-seg button[aria-pressed=true]{background:var(--safe);color:#04201d;font-weight:700}
+.rt-scroll{overflow-x:auto}
+.rt-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.rt-table th{text-align:left;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt-table td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.rt-table tr:last-child td{border-bottom:0}
+/* grouped bars */
+.c-blue{background:var(--blue)}.c-safe{background:var(--safe)}.c-risk{background:var(--risk)}.c-amber{background:var(--amber)}.c-mute{background:#8a97b0}
+.rb-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;font-size:13px;color:var(--mute)}
+.rb-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rb-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rb-row:last-child{border-bottom:0}
+.rb-lab{font-size:14px;overflow-wrap:anywhere}
+.rb-line{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center;margin:2px 0}
+.rb-track{display:block;height:14px;background:rgba(127,127,127,.18);border-radius:4px;overflow:hidden}
+.rb-track b{display:block;height:100%;border-radius:4px}
+.rb-track b.neg{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px)}
+.rb-val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.rb-row{grid-template-columns:1fr}}
+/* forest plot */
+.rf-row{display:grid;grid-template-columns:minmax(110px,170px) 1fr minmax(150px,190px);gap:12px;align-items:center;padding:7px 0}
+.rf-lab{font-size:14px}
+.rf-track{position:relative;height:22px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/20% 100%;border-bottom:1px solid var(--line)}
+.rf-ci{position:absolute;top:10px;height:3px;background:var(--blue);opacity:.55;border-radius:2px}
+.rf-dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--safe);border:2px solid var(--card)}
+.rf-val{font-size:13.5px;font-variant-numeric:tabular-nums}.rf-val small{color:var(--mute)}
+.rf-axis{display:flex;justify-content:space-between;margin:2px 0 0 calc(min(170px,22%) + 12px);margin-right:calc(min(190px,24%) + 12px);font-size:11px;color:var(--mute)}
+@media(max-width:700px){.rf-row{grid-template-columns:1fr}.rf-axis{display:none}}
+/* asymmetry cards */
+.rt-asym{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-top:4px solid var(--safe)}
+.rt-asym.bad{border-top-color:var(--risk)}
+.rt-loss{margin-top:10px;color:var(--mute);font-size:14px}.rt-loss b{font-size:30px;color:var(--text);margin-right:6px}
+.rt-asym.bad .rt-loss b{color:var(--risk)}.rt-asym.good .rt-loss b{color:var(--safe)}
+/* slope chart */
+.rt-slope{width:100%;max-width:680px;height:auto;display:block;margin:6px auto}
+.rt-slope .sl-grid{stroke:var(--line);stroke-width:1}
+.rt-slope .sl-tx{fill:var(--mute);font-size:11px}
+.rt-slope .sl-hd{fill:var(--text);font-size:12.5px;font-weight:700}
+.rt-slope .sl-lb{fill:var(--text);font-size:12px}
+.rt-slope .sl-line{stroke-width:3;stroke-linecap:round;fill:none}
+.rt-slope .sl-line.c-blue{stroke:var(--blue)}.rt-slope .sl-line.c-safe{stroke:var(--safe)}.rt-slope .sl-line.c-amber{stroke:var(--amber)}.rt-slope .sl-line.c-mute{stroke:#8a97b0}
+.rt-slope .sl-dot.c-blue{fill:var(--blue)}.rt-slope .sl-dot.c-safe{fill:var(--safe)}.rt-slope .sl-dot.c-amber{fill:var(--amber)}.rt-slope .sl-dot.c-mute{fill:#8a97b0}
+/* confusion matrix */
+.rt-cm{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;font-size:13px}
+.rt-cm .h{color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center}
+.rt-cm .c{border-radius:10px;padding:14px 8px;text-align:center}
+.rt-cm .c b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.rt-cm .c span{color:var(--mute)}
+.rt-cm .ok{background:rgba(52,211,153,.16)}.rt-cm .bad{background:rgba(248,113,113,.16)}
 </style>
 </head>
 <body>
@@ -503,8 +577,8 @@ button:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
 <nav id="side" aria-label="Sections">
   <p class="brand" style="display:flex;align-items:center;gap:10px"><svg width="30" height="33" viewBox="0 0 70 77" aria-hidden="true"><use href="#lg"/></svg>C-SHIELD</p><p class="sub">Buffer overflow detection research</p>
   <a href="#home">Overview</a><a href="#rq">Research questions</a><a href="#data">Datasets</a>
-  <a href="#method">Method</a><a href="#results">Results</a><a href="#transfer">Transfer</a>
-  <a href="#codebert">CodeBERT</a><a href="#demo">Juliet demo</a><a href="#nb">Notebooks</a><a href="#analyzer">Code scanner</a><a href="#limits">Limitations</a><a href="#defense">Defense guide</a><a href="#paper">Paper</a>
+  <a href="#method">Method</a><a href="#results">Results</a>
+  <a href="#nb">Notebooks</a><a href="#analyzer">Code scanner</a><a href="#limits">Limitations</a><a href="#defense">Defense guide</a><a href="#paper">Paper</a>
 </nav>
 <main>
 
@@ -600,32 +674,31 @@ button:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
   <p class="note">Uncertainty uses CVE-cluster bootstrap on Big-Vul, because rows within one CVE are dependent.</p>
 </section>
 
-<section id="results"><h2>In-domain results</h2>
-  <p class="note">Test F1 at validation-selected thresholds, 25 features, original extractor.</p>
-  <h3>Big-Vul (CVE-cluster 95% CI for LR: 0.192 to 0.431)</h3><div id="c1"></div>
-  <h3 style="margin-top:22px">Draper</h3><div id="c2"></div>
-  <p class="note">Big-Vul differences between models mostly sit inside the uncertainty. LR&rsquo;s average-precision advantage is significant in paired CVE-level tests.</p>
-</section>
-
-<section id="transfer"><h2>Cross-dataset transfer</h2>
-  <p class="note">Logistic regression, target-calibrated threshold, 25 features.</p><div id="c3"></div>
-  <h3 style="margin-top:22px">Big-Vul to Draper: BoundsFeat against 25 features</h3>
-  <p class="note">Unified re-evaluation, logistic regression, target-calibrated F1. Concatenating both sets removes the benefit.</p><div id="c4"></div>
-  <div class="card warn"><p class="note" style="margin:0">Uncertainty differs by stage. Earlier LR and S1 tree-model transfers are single runs. BoundsFeat transfers are five-seed means. Unified transfers are three-seed means with intervals for selected configurations only.</p></div>
-</section>
-
-<section id="codebert"><h2>CodeBERT</h2>
-  <p class="note">F1. Fine-tuned once per dataset, 384-token limit.</p><div id="c5"></div>
-  <p class="note">On Draper CodeBERT trained on only 5% of the data (50,000 functions). Transfer from Big-Vul to Draper gives F1 0.030 with the source threshold and 0.110 target-calibrated. The Big-Vul advantage may reflect dataset artefacts; this was not tested.</p>
-</section>
-
-<section id="demo"><h2>Why Juliet cannot measure detection</h2>
-  <p class="lead">The destination buffer holds 50 elements. Drag the slider to change how many elements the code writes.</p>
-  <label for="wr"><b id="wv">99</b> elements written</label>
-  <input type="range" id="wr" min="1" max="120" value="99">
-  <div class="buf" id="dbuf" role="img" aria-label="Buffer fill"></div>
-  <div class="card"><p style="margin:0" id="dres"></p></div>
-  <p class="note">In Juliet CWE-806, every Bad sample writes 99 elements and every Good sample writes 49. The feature overflow_margin therefore takes only two values (&minus;49 and +1), and the rule &ldquo;overflow_margin &lt; 0&rdquo; labels all 1,824 samples correctly. A model can score 100% without understanding bounds.</p>
+<section id="results" class="wide"><h2>Results</h2>
+  <p class="lead">Every number comes from the paper. Choose a topic.</p>
+  <div class="rt-tabs" role="tablist" aria-label="Result topics">
+    <button type="button" role="tab" id="rt-t-indomain" data-tab="indomain" aria-controls="rt-p-indomain" aria-selected="true">In-domain</button>
+    <button type="button" role="tab" id="rt-t-transfer" data-tab="transfer" aria-controls="rt-p-transfer" aria-selected="false" tabindex="-1">Transfer</button>
+    <button type="button" role="tab" id="rt-t-bounds" data-tab="bounds" aria-controls="rt-p-bounds" aria-selected="false" tabindex="-1">BoundsFeat</button>
+    <button type="button" role="tab" id="rt-t-codebert" data-tab="codebert" aria-controls="rt-p-codebert" aria-selected="false" tabindex="-1">CodeBERT</button>
+    <button type="button" role="tab" id="rt-t-juliet" data-tab="juliet" aria-controls="rt-p-juliet" aria-selected="false" tabindex="-1">Juliet</button>
+    <button type="button" role="tab" id="rt-t-errors" data-tab="errors" aria-controls="rt-p-errors" aria-selected="false" tabindex="-1">Errors</button>
+  </div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-indomain" data-panel="indomain" aria-labelledby="rt-t-indomain"></div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-transfer" data-panel="transfer" aria-labelledby="rt-t-transfer" hidden></div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-bounds" data-panel="bounds" aria-labelledby="rt-t-bounds" hidden></div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-codebert" data-panel="codebert" aria-labelledby="rt-t-codebert" hidden></div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-juliet" data-panel="juliet" aria-labelledby="rt-t-juliet" hidden>
+    <div class="rt-card"><h3>Try it: why Juliet cannot measure detection</h3>
+      <p class="lead">The destination buffer holds 50 elements. Drag the slider to change how many elements the code writes.</p>
+      <label for="wr"><b id="wv">99</b> elements written</label>
+      <input type="range" id="wr" min="1" max="120" value="99">
+      <div class="buf" id="dbuf" role="img" aria-label="Buffer fill"></div>
+      <div class="card"><p style="margin:0" id="dres"></p></div>
+      <p class="note">In Juliet CWE-806, every Bad sample writes 99 elements and every Good sample writes 49. The feature overflow_margin therefore takes only two values (&minus;49 and +1), and the rule &ldquo;overflow_margin &lt; 0&rdquo; labels all 1,824 samples correctly. A model can score 100% without understanding bounds.</p>
+    </div>
+  </div>
+  <div class="rt-panel" role="tabpanel" id="rt-p-errors" data-panel="errors" aria-labelledby="rt-t-errors" hidden></div>
 </section>
 
 <section id="nb"><h2>Notebooks from GitHub</h2>
@@ -702,27 +775,13 @@ button:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
 </main>
 
 <script src="assets/js/cshield-visualizations.js"></script>
+<script src="assets/js/results-tabs.js"></script>
 <script>
 // Hero buffer: 50 cells inside, 49 overflow
 (function(){var el=document.querySelector('#home .bits');if(!el)return;var seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}for(var c=0;c<16;c++){var d=document.createElement('div'),t=[];for(var i=0;i<26;i++)t.push(r()>.5?'1':'0');d.textContent=t.join('\n');d.style.opacity=(.35+r()*.65).toFixed(2);el.appendChild(d)}})();
 (function(){var b=document.querySelector('#home .buf'),h='';if(!b)return;for(var i=0;i<99;i++)h+='<i'+(i>=50?' class="o"':'')+'></i>';b.innerHTML=h;})();
 </script>
-<script>
-// Bar charts (data from the paper)
-function chart(id,rows,max,cls){
-  var el=document.getElementById(id),h='';
-  rows.forEach(function(r){
-    var c=r[2]||cls||'';
-    h+='<div class="bar"><span>'+r[0]+'</span><span class="t"><b class="'+c+'" style="width:'+(r[1]/max*100)+'%"></b></span><span>'+r[1].toFixed(3)+'</span></div>';
-  });
-  el.innerHTML=h;
-}
-chart('c1',[['Logistic regression',.296],['XGBoost',.257],['Extra trees',.249],['Random forest',.245]],.7);
-chart('c2',[['Extra trees',.464],['Random forest',.455],['Logistic regression',.394],['XGBoost',.325]],.7);
-chart('c3',[['Big-Vul in-domain',.296,'s'],['Draper to Big-Vul (5.0% loss)',.281,'s'],['Draper in-domain',.394,'s'],['Big-Vul to Draper (39.0% loss)',.240,'r']],.7);
-chart('c4',[['25 features',.211,'r'],['BoundsFeat (13)',.349,'s'],['25 + BoundsFeat',.231,'r']],.7);
-chart('c5',[['CodeBERT Big-Vul',.627,'a'],['Best features Big-Vul (LR)',.296],['CodeBERT Draper in-domain',.514,'a'],['Best features Draper',.478],['CodeBERT Big-Vul to Draper',.110,'a']],.7);
-</script>
+
 <script>
 // Scroll spy
 var links=[].slice.call(document.querySelectorAll('#side a'));
